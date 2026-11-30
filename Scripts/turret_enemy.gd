@@ -13,6 +13,8 @@ var can_shoot := true
 const MAX_HEALTH := 100
 var health := MAX_HEALTH
 
+signal died
+
 const Animations := [
 	"right",
 	"down_right",
@@ -110,6 +112,7 @@ func take_damage(amount: int):
 	health_bar.value = health
 	if(health <= 0):
 		queue_free()
+		died.emit()
 	$Alert.visible = true
 	$Alert.play("stun")
 	hit_flash(0.2)

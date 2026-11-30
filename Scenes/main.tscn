@@ -51,7 +51,7 @@ next_level = "uid://nrus3nukru1d"
 [node name="LevelExit2" parent="." unique_id=2084491640 instance=ExtResource("11_6iyac")]
 y_sort_enabled = true
 position = Vector2(303, -301)
-next_level = "uid://b4xbjhyvavi3e"
+next_level = "uid://bvvnlpika4wix"
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1494934035]
 y_sort_enabled = true
