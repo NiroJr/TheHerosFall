@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://8y42k3ypvesh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m7t8w"]
+font_size = 6
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7t8w"]
+size = Vector2(60, 20)
+
+[node name="TutorialText" type="Area2D" unique_id=53838131]
+
+[node name="Label" type="Label" parent="." unique_id=470155881]
+offset_left = -30.0
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 10.0
+text = "Default Text"
+label_settings = SubResource("LabelSettings_m7t8w")
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=695000920]
+visible = false
+shape = SubResource("RectangleShape2D_m7t8w")
