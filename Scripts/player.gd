@@ -5,7 +5,7 @@ extends ElevationBody
 @onready var projectile = load("res://Scenes/projectile.tscn")
 @onready var timer: Timer = get_node("ShootCooldown")
 @onready var canvasLayer: CanvasLayer = get_node("CanvasLayer")
-@onready var crosshair: Sprite2D = canvasLayer.get_child(0)
+@onready var crosshair: AimCursor = canvasLayer.get_child(0)
 @onready var trajectory: Line2D = get_node("Trajectory")
 var charge_frames: Array[Texture2D] = [preload("res://Assets/MCSprites/aimReticle/aimChargeUpAnimation/aimReticle6.png"), preload("res://Assets/MCSprites/aimReticle/aimChargeUpAnimation/aimReticle7.png"), preload("res://Assets/MCSprites/aimReticle/aimChargeUpAnimation/aimReticle8.png"), preload("res://Assets/MCSprites/aimReticle/aimChargeUpAnimation/aimReticle9.png"), preload("res://Assets/MCSprites/aimReticle/aimChargeUpAnimation/aimReticle10.png")]
 var is_fully_charged := false
@@ -219,9 +219,8 @@ func _physics_process(_delta: float) -> void:
 	skip_floor_check = is_dashing
 	move_with_elevation(_delta)
 	
-	aim_dir = Input.get_vector("aim_left","aim_right","aim_up","aim_down")
-	if(aim_dir.length()> 0):
-		aim_dir = aim_dir.normalized()
+	if crosshair.using_controller:
+		aim_dir = crosshair.get_aim_dir(self)
 	else:
 		aim_dir = (get_global_mouse_position() - global_position).normalized()
 	if holding:
