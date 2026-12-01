@@ -27,7 +27,7 @@ func _process(_delta: float) -> void:
 func check_sight_line() -> void:
 	$PlayerDetection/RayCast2D.target_position = $PlayerDetection/RayCast2D.to_local(player.global_position)
 	$PlayerDetection/RayCast2D.force_raycast_update()
-	if($PlayerDetection/RayCast2D.is_colliding() && $PlayerDetection/RayCast2D.get_collider() == player):
+	if(($PlayerDetection/RayCast2D.is_colliding() && $PlayerDetection/RayCast2D.get_collider() == player) || hover):
 		line_of_sight = true
 		if(can_shoot):
 			shoot()
@@ -54,6 +54,7 @@ func shoot() -> void:
 	rocket_instance.z_index = self.z_index +1
 	main.add_child(rocket_instance)
 	rocket_instance.spawn(player_pos)
+	await get_tree().physics_frame
 	if(hover):
 		rocket_instance._explode()
 	$Fire.start()
@@ -84,8 +85,10 @@ func _out_of_range(area: Area2D) -> void:
 
 
 func _on_hover_area_entered(area: Area2D) -> void:
-	hover = true # Replace with function body.
+	if(area == player):
+		hover = true # Replace with function body.
 
 
 func _on_hover_area_exited(area: Area2D) -> void:
-	hover = false # Replace with function body.
+	if(area == player):
+		hover = false # Replace with function body.

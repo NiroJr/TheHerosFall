@@ -10,7 +10,8 @@ var slice = TAU/8
 var alerted := false
 var line_of_sight := false
 var can_shoot := true
-const MAX_HEALTH := 100
+var stunned := false;
+const MAX_HEALTH := 60
 var health := MAX_HEALTH
 
 const Animations := [
@@ -34,6 +35,8 @@ func _ready() -> void:
 	setup_elevation()
 
 func _physics_process(_delta: float) -> void:		
+	if(stunned):
+		return
 	if(player):
 		if(!alerted):
 			check_sight_line()
@@ -110,8 +113,10 @@ func take_damage(amount: int):
 		queue_free()
 	$Alert.visible = true
 	$Alert.play("stun")
+	stunned = true
 	hit_flash(0.2)
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.8).timeout
+	stunned = false
 	$Alert.visible = false
 	
 func hit_flash(duration: float) ->void:

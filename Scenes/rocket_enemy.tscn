@@ -178,7 +178,6 @@ sprite_frames = SubResource("SpriteFrames_vikc2")
 animation = &"Firing"
 
 [node name="PlayerDetection" type="Area2D" parent="." unique_id=1374940934]
-visible = false
 scale = Vector2(3, 3)
 collision_layer = 16
 
@@ -210,6 +209,7 @@ scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_i5tie")
 
 [node name="Hover" type="Area2D" parent="." unique_id=1493652518]
+collision_layer = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hover" unique_id=2035278248]
 scale = Vector2(1.5, 1.5)

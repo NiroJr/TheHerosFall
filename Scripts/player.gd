@@ -38,6 +38,8 @@ var camera_shake := 0.0
 var iframes := 0.0
 
 #health
+var max_health : 
+	get: return PlayerData.max_health
 var health:
 	get:
 		return PlayerData.health
@@ -366,9 +368,7 @@ func _swordHit(area: Area2D)->void:
 		hit_stop(0.2)
 
 func hit_stop(time : float)->void:
-	print("parry: ", is_parrying, "hit: ", is_swinging)
 	Engine.time_scale = 0.01
-	print("timescale", Engine.time_scale)
 	await get_tree().create_timer(time, true, false, true).timeout
 	Engine.time_scale = 1
 
@@ -390,8 +390,10 @@ func take_damage(amount: int):
 	if(iframes > 0):
 		return
 	iframes = 0.15
-	health = clampi(health - amount, 0, 100)
+	health = clampi(health - amount, 0, max_health)
 	health_bar.value = health
+#	if(health <= 0):
+
 	hit_flash(0.2)
 func hit_flash(duration: float) ->void:
 	var mat := $PlayerSprite.material as ShaderMaterial
