@@ -3,6 +3,7 @@ extends ElevationBody
 @onready var main = get_tree().current_scene
 @onready var health_bar = $HealthBar
 var player : Area2D = null
+var playerItself: Node2D
 var facing_angle = 0.0
 var sprite_dir = 0
 var sprite_index = 0
@@ -13,6 +14,8 @@ var can_shoot := true
 var stunned := false;
 const MAX_HEALTH := 60
 var health := MAX_HEALTH
+
+signal died
 
 const Animations := [
 	"right",
@@ -26,6 +29,7 @@ const Animations := [
 ]
 
 func _ready() -> void:
+	playerItself = get_tree().get_first_node_in_group("player")
 	$PlayerDetection.area_entered.connect(detected)
 	$PlayerDetection.area_exited.connect(_outOfRange)
 	$PlayerDetection/RayCast2D.add_exception(self)
@@ -71,9 +75,11 @@ func _outOfRange(body: Area2D) -> void:
 		line_of_sight = false
 
 func check_sight_line() -> void:
+	
 	if player.get_parent().elevation != elevation:
 		line_of_sight = false
 		return
+	
 	$PlayerDetection/RayCast2D.target_position = $PlayerDetection/RayCast2D.to_local(player.global_position)
 	$PlayerDetection/RayCast2D.force_raycast_update()
 	if($PlayerDetection/RayCast2D.is_colliding() && $PlayerDetection/RayCast2D.get_collider() == player):
@@ -111,6 +117,7 @@ func take_damage(amount: int):
 	health_bar.value = health
 	if(health <= 0):
 		queue_free()
+		died.emit()
 	$Alert.visible = true
 	$Alert.play("stun")
 	stunned = true
@@ -134,8 +141,10 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		return
 	player.get_parent().enemies_hit.append(self)
 	if area.is_in_group("Combo1"):
-		take_damage(25)
+		take_damage(playerItself.slashDamage)
 	elif area.is_in_group("Combo2"):
-		take_damage(25)
+		take_damage(playerItself.slashDamage)
 	elif area.is_in_group("Combo3"):
-		take_damage(50)
+		take_damage(playerItself.crossSlashDamage)
+	elif area.is_in_group("Parry"):
+		take_damage(0)

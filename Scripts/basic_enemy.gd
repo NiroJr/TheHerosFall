@@ -67,7 +67,10 @@ func take_damage(amount: int):
 		queue_free()
 		died.emit()
 	#knockback on attacks
-	knockback = -direction * 280
+	if(player.combo_step == 2):
+		knockback = -direction*player.crossSlashKnockback
+	else:
+		knockback = -direction*player.slashKnockback
 	is_stunned = true
 	hit_flash(0.2)
 	
@@ -100,10 +103,10 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	player.enemies_hit.append(self)
 	
 	if area.is_in_group("Combo1"):
-		take_damage(25)
+		take_damage(player.slashDamage)
 	elif area.is_in_group("Combo2"):
-		take_damage(25)
+		take_damage(player.slashDamage)
 	elif area.is_in_group("Combo3"):
-		take_damage(50)
+		take_damage(player.crossSlashDamage)
 	elif area.is_in_group("Parry"):
 		take_damage(0)
