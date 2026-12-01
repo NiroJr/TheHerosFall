@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://baau87o5pr2ob"]
 
-[ext_resource type="Script" uid="uid://b8mb14ro5kfie" path="res://title_screen.gd" id="1_klylv"]
+[ext_resource type="Script" uid="uid://b8mb14ro5kfie" path="res://Scripts/title_screen.gd" id="1_klylv"]
 
 [node name="TitleScreen" type="Control" unique_id=992946506]
 layout_mode = 3
@@ -43,6 +43,3 @@ text = "Play"
 [node name="Quit" type="Button" parent="Container/VBoxContainer" unique_id=1721482986]
 layout_mode = 2
 text = "Quit"
-
-[connection signal="pressed" from="Container/VBoxContainer/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="Container/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

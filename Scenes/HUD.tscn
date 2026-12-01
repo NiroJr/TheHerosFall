@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bn7tvlpbjrfoq"]
+
+[ext_resource type="Script" uid="uid://dnssf2inqm81d" path="res://Scripts/hud.gd" id="1_psnte"]
+[ext_resource type="Script" uid="uid://b6ritjnvv11fs" path="res://Scripts/game_over.gd" id="1_xj6ph"]
+[ext_resource type="Script" uid="uid://b0ekh1t45px4p" path="res://Scripts/pause_menu.gd" id="3_s3jbq"]
+
+[node name="HUD" type="CanvasLayer" unique_id=903009516]
+process_mode = 3
+layer = 10
+script = ExtResource("1_psnte")
+
+[node name="GameOver" type="Control" parent="." unique_id=1151853713]
+process_mode = 3
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xj6ph")
+
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=479299684]
+visible = false
+layout_mode = 0
+offset_right = 426.0
+offset_bottom = 275.0
+
+[node name="Panel" type="CenterContainer" parent="GameOver" unique_id=165637194]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOver/Panel" unique_id=1420596418]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameOver/Panel/VBoxContainer" unique_id=1004259212]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Game Over"
+
+[node name="Quit" type="Button" parent="GameOver/Panel/VBoxContainer" unique_id=336382779]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Quit"
+
+[node name="PauseMenu" type="Control" parent="." unique_id=2055092159]
+process_mode = 3
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_s3jbq")
+
+[node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=408454969]
+visible = false
+layout_mode = 0
+offset_right = 426.0
+offset_bottom = 275.0
+
+[node name="Panel" type="Panel" parent="PauseMenu" unique_id=129143286]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseMenu/Panel" unique_id=1270202363]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.097
+anchor_right = 0.5
+anchor_bottom = 0.337
+offset_left = -88.0
+offset_top = 0.063999176
+offset_right = 88.0
+offset_bottom = -0.055999756
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Paused"
+
+[node name="Resume" type="Button" parent="PauseMenu/Panel" unique_id=1066935477]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.455
+anchor_right = 0.5
+anchor_bottom = 0.60400003
+offset_left = -52.5
+offset_top = -0.040008545
+offset_right = 52.5
+offset_bottom = 0.04798889
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "Resume"
+
+[node name="Quit" type="Button" parent="PauseMenu/Panel" unique_id=1336778746]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.65300006
+anchor_right = 0.50100005
+anchor_bottom = 0.80200005
+offset_left = -52.0
+offset_top = -0.06401062
+offset_right = 52.487976
+offset_bottom = 0.023986816
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "Quit"
+
+[node name="PlayerDisplay" type="Control" parent="." unique_id=953588065]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

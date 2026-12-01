@@ -179,9 +179,8 @@ collide_with_bodies = false
 
 [node name="Alert" type="AnimatedSprite2D" parent="." unique_id=1806522953]
 position = Vector2(0, -25)
-scale = Vector2(0.046875, 0.19921878)
 sprite_frames = SubResource("SpriteFrames_7fcl2")
-animation = &"stun"
+animation = &"alert"
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="timeout" from="Fire" to="." method="_on_fire_timeout"]

@@ -1,29 +1,22 @@
 extends Control
 
+@onready var resume_button: BaseButton = $Panel/Resume
+@onready var quit_button: BaseButton = $Panel/Quit
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
-	
-func _unhandled_input(event):
-	if event.is_action_pressed("pause"):
-		if get_tree().paused:
-			resume_game()
-		else:
-			pause_game()
+	GameManager.game_paused.connect(_on_game_paused)
+	resume_button.pressed.connect(_on_resume_pressed)
+	quit_button.pressed.connect(_on_quit_pressed)
 
-func pause_game():
-	show()
-	get_tree().paused = true
+func _on_game_paused(paused: bool) -> void:
+	visible = paused and not GameManager.is_game_over
+	if visible and resume_button:
+		resume_button.grab_focus()
 
-func resume_game():
-	get_tree().paused = false
-	hide()
+func _on_resume_pressed() -> void:
+	GameManager.set_paused(false)
 
-
-func _on_button_pressed() -> void:
-	resume_game()
-
-
-func _on_button_2_pressed() -> void:
-	get_tree().quit()
+func _on_quit_pressed() -> void:
+	GameManager.quit_game()

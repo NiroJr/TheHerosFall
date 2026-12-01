@@ -143,9 +143,8 @@ shape = SubResource("RectangleShape2D_68yga")
 
 [node name="Alert" type="AnimatedSprite2D" parent="." unique_id=18298078]
 position = Vector2(0, -19)
-scale = Vector2(0.046875, 0.140625)
 sprite_frames = SubResource("SpriteFrames_vikc2")
-animation = &"stun"
+animation = &"alert"
 
 [connection signal="timeout" from="Fire" to="." method="_on_fire_timeout"]
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
