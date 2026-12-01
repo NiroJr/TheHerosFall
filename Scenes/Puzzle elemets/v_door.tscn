@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cunhbxvlsuwwf"]
+
+[ext_resource type="Texture2D" uid="uid://ckjg2mynfs2ta" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors15.png" id="1_cu0s2"]
+[ext_resource type="Script" uid="uid://cl5hogspfdl6g" path="res://Scripts/door.gd" id="1_wpook"]
+[ext_resource type="Texture2D" uid="uid://b5lcasjb6gc0q" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors14.png" id="2_wpook"]
+[ext_resource type="Texture2D" uid="uid://b0345nkke4ojy" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors13.png" id="3_3bkvy"]
+[ext_resource type="Texture2D" uid="uid://b5aayjoh6c84l" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors12.png" id="4_63x7l"]
+[ext_resource type="Texture2D" uid="uid://r1k4y86wwwyt" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors11.png" id="5_ma8f8"]
+[ext_resource type="Texture2D" uid="uid://ccflvktgfmbo0" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors10.png" id="6_1x11s"]
+[ext_resource type="Texture2D" uid="uid://de3r5hd7rq2xg" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors9.png" id="7_lv7c1"]
+[ext_resource type="Texture2D" uid="uid://dmplrrm2ahp1f" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors8.png" id="8_rie63"]
+[ext_resource type="Texture2D" uid="uid://bkta8102qjf7v" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors7.png" id="9_mxbr3"]
+[ext_resource type="Texture2D" uid="uid://chndq4hjvshgr" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors6.png" id="10_nqkug"]
+[ext_resource type="Texture2D" uid="uid://balg86lkk1fnx" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors5.png" id="11_rj7d0"]
+[ext_resource type="Texture2D" uid="uid://bgt13hopl6v7u" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors4.png" id="12_x341y"]
+[ext_resource type="Texture2D" uid="uid://xwbtu3650jdi" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors3.png" id="13_1ma85"]
+[ext_resource type="Texture2D" uid="uid://lvn552606ys6" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors2.png" id="14_oywna"]
+[ext_resource type="Texture2D" uid="uid://jo0bs4b2bn7l" path="res://Assets/PuzzleSprites/verticalDoors/verticalElectricDoors1.png" id="15_dmwpm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_it0lf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_cu0s2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wpook")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3bkvy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_63x7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ma8f8")
+}],
+"loop": 0,
+"name": &"orange",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_1x11s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lv7c1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rie63")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_mxbr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_nqkug")
+}],
+"loop": 0,
+"name": &"purple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_rj7d0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_x341y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_1ma85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_oywna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_dmwpm")
+}],
+"loop": 0,
+"name": &"yellow",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrik0"]
+size = Vector2(9.5, 41.5)
+
+[node name="v_door" type="CharacterBody2D" unique_id=243025496]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_wpook")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=646647487]
+sprite_frames = SubResource("SpriteFrames_it0lf")
+animation = &"purple"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=792982147]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_xrik0")

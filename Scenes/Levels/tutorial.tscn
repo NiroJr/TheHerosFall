@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/ground.tscn" id="1_302wg"]
 [ext_resource type="PackedScene" uid="uid://c66xs6ovif7j1" path="res://Scenes/Puzzle elemets/laser_bridge.tscn" id="2_idsh5"]
 [ext_resource type="PackedScene" uid="uid://dnneyajyj3b8v" path="res://Scenes/Puzzle elemets/wires.tscn" id="3_mhlsa"]
-[ext_resource type="PackedScene" uid="uid://1py8rk2mba1u" path="res://Scenes/Puzzle elemets/door.tscn" id="4_iol1o"]
+[ext_resource type="PackedScene" uid="uid://1py8rk2mba1u" path="res://Scenes/Puzzle elemets/h_door.tscn" id="4_iol1o"]
 [ext_resource type="PackedScene" uid="uid://dqp6hhsrl2vc0" path="res://Scenes/Puzzle elemets/switch.tscn" id="4_l2k66"]
 [ext_resource type="PackedScene" uid="uid://bwmfdn52i4svu" path="res://Scenes/basic_enemy.tscn" id="4_mhlsa"]
 [ext_resource type="PackedScene" uid="uid://kjmcgldutaab" path="res://Scenes/enemy_wave.tscn" id="5_jovcd"]
