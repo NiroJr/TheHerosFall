@@ -16,10 +16,12 @@ var slice  := TAU/8;
 var sprite_index := 0;
 var direction = Vector2.ZERO
 
-#Dashes and Attacks
+#Dashes, Attacks, and parrys
 var combo_step := 0;
 var is_swinging := false;
 var buffered_swing := false;
+var hitStopSlash = 0.075
+var hitStopCrossSlash = 0.15
 var is_dashing := false;
 var can_dash = true;
 var is_parrying := false
@@ -29,6 +31,13 @@ var attack_dash_dur := 0.2
 var dash_dir = Vector2(0,0)
 var dashDistance = 125
 var dashTime = 0.35
+var hitStopParry = 0.3
+
+var slashKnockback = 280
+var crossSlashKnockback = 425
+
+var slashDamage = 25 
+var crossSlashDamage = 50
 
 #various other variables
 var aim_dir := Vector2.ZERO
@@ -36,6 +45,9 @@ var knockback := Vector2.ZERO
 var knocked := false
 var camera_shake := 0.0
 var iframes := 0.0
+
+#temporary 
+var enemyHitKnockback = 300
 
 #health
 var health:
@@ -134,6 +146,20 @@ const combo2_Animations := [
 	"combo2_up",	
 	"combo2_upRight",
 ]
+
+const crossSlash_Animations := [
+	"crossSlashRight",
+	"crossSlashDownRight",
+	"crossSlashDown", 
+	"crossSlashDownRight", #downLeft
+	"crossSlashRight",  #left
+	"crossSlashUpRight", #upLeft
+	"crossSlashUp",	
+	"crossSlashUpRight",
+]
+
+
+
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -277,7 +303,7 @@ func _parry()-> void:
 
 func _on_parry_area_entered(_area: Area2D) -> void:
 	is_parrying = true
-	hit_stop(0.3)
+	hit_stop(hitStopParry)
 	$SwordSwing/Parry/parry_anim.play("parried")
 	await $SwordSwing/Parry/parry_anim.animation_finished
 	is_parrying = false
@@ -323,8 +349,15 @@ func sword_swing() -> void:
 				#flipped sprites for eveything, the left and right attack anim are swapped
 				player_anim.flip_h =true
 				player_anim.play(combo2_Animations[sprite_index])
-			#2:
-			#	$PlayerSprite.play(combo1_Animations[sprite_index])
+			2:
+				#cross slash sprites, it also removes the flip from the previous attack
+				player_anim.flip_h = false
+				if(sprite_index == 3
+				|| sprite_index == 4
+				|| sprite_index == 5):
+					player_anim.flip_h = true
+				player_anim.play(crossSlash_Animations[sprite_index])
+		#does diagonal sprite for first two attacks
 		if(combo_step < 2 && is_diagonal):
 			anim.rotate(PI/4)
 			anim.play("Combo1_downRight")
@@ -363,7 +396,11 @@ func _on_combo_timeout() -> void:
 		
 func _swordHit(area: Area2D)->void:
 	if area.is_in_group("Enemy"):
-		hit_stop(0.2)
+		#has a longer hit stop for crossSlash
+		if(combo_step == 2):
+			hit_stop(hitStopCrossSlash)
+		else:
+			hit_stop(hitStopSlash)
 
 func hit_stop(time : float)->void:
 	print("parry: ", is_parrying, "hit: ", is_swinging)
@@ -435,7 +472,8 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		if(iframes > 0.0):
 			return
 		var hit_dir := ((global_position - area.global_position)+Vector2(1,1)).normalized()
-		knockback = hit_dir*240
+		#knockback
+		knockback = hit_dir*enemyHitKnockback
 		knocked = true
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.35).timeout
 		knocked = false

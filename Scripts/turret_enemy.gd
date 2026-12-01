@@ -3,6 +3,7 @@ extends ElevationBody
 @onready var main = get_tree().current_scene
 @onready var health_bar = $HealthBar
 var player : Area2D = null
+var playerItself: Node2D
 var facing_angle = 0.0
 var sprite_dir = 0
 var sprite_index = 0
@@ -10,7 +11,7 @@ var slice = TAU/8
 var alerted := false
 var line_of_sight := false
 var can_shoot := true
-const MAX_HEALTH := 100
+const MAX_HEALTH := 60
 var health := MAX_HEALTH
 
 signal died
@@ -27,6 +28,7 @@ const Animations := [
 ]
 
 func _ready() -> void:
+	playerItself = get_tree().get_first_node_in_group("player")
 	$PlayerDetection.area_entered.connect(detected)
 	$PlayerDetection.area_exited.connect(_outOfRange)
 	$PlayerDetection/RayCast2D.add_exception(self)
@@ -134,8 +136,10 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		return
 	player.get_parent().enemies_hit.append(self)
 	if area.is_in_group("Combo1"):
-		take_damage(25)
+		take_damage(playerItself.slashDamage)
 	elif area.is_in_group("Combo2"):
-		take_damage(25)
+		take_damage(playerItself.slashDamage)
 	elif area.is_in_group("Combo3"):
-		take_damage(50)
+		take_damage(playerItself.crossSlashDamage)
+	elif area.is_in_group("Parry"):
+		take_damage(0)
