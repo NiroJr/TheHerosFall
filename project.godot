@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="The Hero's Fall"
-run/main_scene="uid://b4lc4wen433rq"
+run/main_scene="uid://baau87o5pr2ob"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
 [autoload]
 
 PlayerData="*uid://bsi10u5wp26hv"
+GameManager="*uid://bmhco0v5ssiuw"
 
 [display]
 
@@ -27,6 +28,7 @@ window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://c8hbd1q3tnkuy"
+window/size/mode.editor=3
 
 [global_group]
 

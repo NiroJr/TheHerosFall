@@ -429,7 +429,8 @@ func take_damage(amount: int):
 	iframes = 0.15
 	health = clampi(health - amount, 0, max_health)
 	health_bar.value = health
-#	if(health <= 0):
+	if(health <= 0):
+		GameManager.trigger_game_over()
 
 	hit_flash(0.2)
 func hit_flash(duration: float) ->void:

@@ -101,8 +101,7 @@ shape = SubResource("RectangleShape2D_it0lf")
 
 [node name="Alert" type="AnimatedSprite2D" parent="." unique_id=813022064]
 position = Vector2(0, -28)
-scale = Vector2(0.054687496, 0.1953125)
 sprite_frames = SubResource("SpriteFrames_6pvwk")
-animation = &"stun"
+animation = &"alert"
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

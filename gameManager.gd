@@ -1,0 +1,83 @@
+extends Node
+
+signal game_paused(paused: bool)
+signal player_died
+signal level_loaded(level_path: String)
+const hud := preload("res://Scenes/HUD.tscn")
+var hud_instance : Node = null
+@export var starting_level_path: String = "res://Scenes/Levels/tutorial.tscn"
+@export var main_menu_path: String = "res://Scenes/title_screen.tscn" 
+
+var is_game_over: bool = false
+var current_level_path: String = ""
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	current_level_path = get_tree().current_scene.scene_file_path if get_tree().current_scene else ""
+
+func _ensure_hud() -> void:
+	if hud_instance == null or not is_instance_valid(hud_instance):
+		hud_instance = hud.instantiate()
+		get_tree().root.add_child(hud_instance)
+		
+func _remove_hud() -> void:
+	if hud_instance != null and is_instance_valid(hud_instance):
+		hud_instance.queue_free()
+	hud_instance = null
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		if not is_game_over:
+			toggle_pause()
+
+func start_new_game(level_path: String = "res://Scenes/title_screen.tscn") -> void:
+	get_tree().paused = false
+	is_game_over = false
+	reset_player_data()
+	change_level(level_path)
+
+func load_level(level_path: String) -> void:
+	is_game_over = false
+	get_tree().paused = false
+	get_tree().change_scene_to_file(level_path)
+	call_deferred("_ensure_hud")
+
+func change_level(level_path: String) -> void:
+	if level_path.is_empty():
+		return
+	get_tree().paused = false
+	current_level_path = level_path
+	var err := get_tree().change_scene_to_file(level_path)
+	if err == OK:
+		level_loaded.emit(level_path)
+#if we want to add a retry level instead of full restart
+func restart_level() -> void:
+	get_tree().paused = false
+	is_game_over = false
+	reset_player_data()
+	var target := current_level_path if not current_level_path.is_empty() else starting_level_path
+	if not target.is_empty():
+		get_tree().reload_current_scene()
+		level_loaded.emit(target)
+
+func set_paused(paused: bool) -> void:
+	if is_game_over:
+		return
+	get_tree().paused = paused
+	game_paused.emit(get_tree().paused)
+
+func toggle_pause() -> void:
+	set_paused(not get_tree().paused)
+
+func trigger_game_over() -> void:
+	if is_game_over:
+		return
+	is_game_over = true
+	get_tree().paused = true
+	player_died.emit()
+
+func quit_game()-> void:
+	get_tree().quit()
+
+func reset_player_data() -> void:
+	PlayerData.health = PlayerData.max_health
