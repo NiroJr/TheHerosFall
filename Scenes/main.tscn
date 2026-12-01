@@ -8,9 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://bm4o0xwai1isc" path="res://Scenes/turret_enemy.tscn" id="4_21xkr"]
 [ext_resource type="PackedScene" uid="uid://bwju7bl5m8f58" path="res://Scenes/mobile_turret.tscn" id="5_6bp64"]
 [ext_resource type="PackedScene" uid="uid://dqp6hhsrl2vc0" path="res://Scenes/Puzzle elemets/switch.tscn" id="8_344ge"]
-[ext_resource type="PackedScene" uid="uid://1py8rk2mba1u" path="res://Scenes/Puzzle elemets/door.tscn" id="10_hptm8"]
+[ext_resource type="PackedScene" uid="uid://1py8rk2mba1u" path="res://Scenes/Puzzle elemets/h_door.tscn" id="10_hptm8"]
 [ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/level_exit.tscn" id="11_6iyac"]
 [ext_resource type="PackedScene" uid="uid://omjnof5v426x" path="res://Scenes/Puzzle elemets/big_door.tscn" id="11_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://cunhbxvlsuwwf" path="res://Scenes/Puzzle elemets/v_door.tscn" id="11_fdnlq"]
 
 [node name="Main" type="Node2D" unique_id=1706061838]
 y_sort_enabled = true
@@ -124,12 +125,16 @@ wires = NodePath("../../wires/Wires3")
 position = Vector2(297, 13)
 wires = NodePath("../../wires/Wires4")
 
+[node name="v_door" parent="puzzle/doors" unique_id=243025496 node_paths=PackedStringArray("wires") instance=ExtResource("11_fdnlq")]
+position = Vector2(172, -108)
+wires = NodePath("../../wires/Wires")
+
 [node name="wires" type="Node2D" parent="puzzle" unique_id=391771298]
 position = Vector2(-37, 6)
 
 [node name="Wires" parent="puzzle/wires" unique_id=1384430725 node_paths=PackedStringArray("sources") instance=ExtResource("2_ynf5e")]
 position = Vector2(-10, 208)
-tile_map_data = PackedByteArray("AAAlAPz/AAACAAAAAAAlAPv/AAACAAAAAAAlAPr/AAAGAAUAAAAlAPn/AAACAAAAAAAlAPj/AAACAAAAAAAlAPf/AAACAAAAAAAlAPb/AAACAAAAAAAlAP3/AAACAAAAAAAlAP7/AAACAAAAAAAlAP//AAACAAAAAAAlAAAAAAACAAIAAAAmAAAAAAADAAAAAAAnAAAAAAADAAAAAAAnAPr/AAADAAAAAAAmAPr/AAADAAAAAAAnAPT/AAADAAAAAAAmAPT/AAADAAAAAAAlAPT/AAACAAEAAAAlAPX/AAACAAAAAAA=")
+tile_map_data = PackedByteArray("AAAlAPz/AAACAAAAAAAlAPv/AAACAAAAAAAlAPr/AAAGAAUAAAAlAPn/AAACAAAAAAAlAPj/AAACAAAAAAAlAPf/AAACAAAAAAAlAPb/AAACAAAAAAAlAP3/AAACAAAAAAAlAP7/AAACAAAAAAAlAP//AAACAAAAAAAlAAAAAAACAAIAAAAmAAAAAAADAAAAAAAnAAAAAAADAAAAAAAnAPr/AAADAAAAAAAmAPr/AAADAAAAAAAnAPT/AAADAAAAAAAmAPT/AAADAAAAAAAlAPT/AAAGAAUAAAAlAPX/AAACAAAAAAA=")
 sources = [NodePath("../../switches/Switch"), NodePath("../../switches/Switch2"), NodePath("../../switches/Switch3")]
 
 [node name="Wires2" parent="puzzle/wires" unique_id=1517689342 node_paths=PackedStringArray("sources") instance=ExtResource("2_ynf5e")]
