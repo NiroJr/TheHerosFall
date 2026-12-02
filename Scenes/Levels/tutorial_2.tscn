@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://bm4o0xwai1isc" path="res://Scenes/Enemies/turret_enemy.tscn" id="7_8nive"]
 [ext_resource type="PackedScene" uid="uid://bwmfdn52i4svu" path="res://Scenes/Enemies/basic_enemy.tscn" id="8_bsdwa"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_8nive"]
+font_size = 6
+
 [node name="tutorial_2" type="Node2D" unique_id=1022617691]
 
 [node name="background" parent="." unique_id=1104582814 instance=ExtResource("1_38aix")]
@@ -32,11 +35,10 @@ tile_map_data = PackedByteArray("AADw/wUAAQAHAAYAAADw/wQAAQAEAAYAAADw/wMAAQAFAAU
 process_mode = 0
 position = Vector2(-342, 104)
 
-[node name="HUD" parent="." unique_id=903009516 instance=ExtResource("3_ompxt")]
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player" unique_id=1141226558]
+remote_path = NodePath("../../Camera2D")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1222623677]
-offset = Vector2(100, -100)
-zoom = Vector2(-0.34, -0.34)
+[node name="HUD" parent="." unique_id=903009516 instance=ExtResource("3_ompxt")]
 
 [node name="Switch" parent="." unique_id=1056936827 instance=ExtResource("4_dr8a5")]
 position = Vector2(326, 32)
@@ -74,3 +76,21 @@ sources = [NodePath("../Switch2")]
 [node name="CharacterBody2D3" parent="." unique_id=1006836227 node_paths=PackedStringArray("wires") instance=ExtResource("6_8nive")]
 position = Vector2(263, -371)
 wires = NodePath("../Wires2")
+
+[node name="Label" type="Label" parent="." unique_id=786445844]
+offset_left = -209.0
+offset_top = 100.0
+offset_right = -110.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 6
+text = "use Q or A on controller to dash"
+label_settings = SubResource("LabelSettings_8nive")
+autowrap_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1308288102]
+position = Vector2(-342, 104)
+limit_left = -360
+limit_top = -475
+limit_right = 570
+limit_bottom = 304
+editor_draw_limits = true
