@@ -14,6 +14,8 @@ var can_shoot := true
 var stunned := false;
 const MAX_HEALTH := 60
 var health := MAX_HEALTH
+const MAX_RANGE := 6 * 13.04
+
 
 signal died
 
@@ -69,10 +71,23 @@ func detected(body: Area2D) -> void:
 		$Alert.visible = false
 
 func _outOfRange(body: Area2D) -> void:
-	var to_player: Vector2 = world_offset_to(body.get_parent())
-	if(body == player && to_player.length() > 6*13.04):
+	
+	if not is_inside_tree():
+		return
+	if not is_instance_valid(body) or not body.is_inside_tree():
+		return
+	var body_parent := body.get_parent()
+	if not is_instance_valid(body_parent) or not body_parent is Node2D:
+		return
+
+	var to_player: Vector2 = body_parent.global_position - global_position
+	if body == player and to_player.length() > MAX_RANGE:
 		player = null
 		line_of_sight = false
+
+func _lose_player() -> void:
+	player = null
+	line_of_sight = false
 
 func check_sight_line() -> void:
 	

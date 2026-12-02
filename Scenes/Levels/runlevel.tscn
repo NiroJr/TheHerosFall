@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dqp6hhsrl2vc0" path="res://Scenes/Puzzle elemets/switch.tscn" id="4_71yjy"]
 [ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/level_exit.tscn" id="5_63j5p"]
 [ext_resource type="PackedScene" uid="uid://omjnof5v426x" path="res://Scenes/Puzzle elemets/big_door.tscn" id="6_71yjy"]
+[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/HUD.tscn" id="8_ixo2n"]
 
 [node name="Runlevel" type="Node2D" unique_id=1608120495]
 
@@ -55,6 +56,13 @@ starting_power = "ORANGE"
 position = Vector2(113, 258)
 sources = [NodePath("..")]
 
+[node name="Player" parent="." unique_id=481447577 instance=ExtResource("2_gkajm")]
+position = Vector2(63, 36)
+can_step_up = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player" unique_id=876702343]
+remote_path = NodePath("../../Camera2D")
+
 [node name="LevelExit" parent="." unique_id=1531800044 instance=ExtResource("5_63j5p")]
 position = Vector2(64, 96)
 next_level = "uid://q3ak4w7m6jb3"
@@ -73,6 +81,12 @@ position = Vector2(72, -249)
 door_color = "orange"
 wires = NodePath("../Switch3/Wires")
 
-[node name="Player" parent="." unique_id=481447577 instance=ExtResource("2_gkajm")]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=855913701]
 position = Vector2(63, 36)
-can_step_up = false
+limit_left = -160
+limit_top = -416
+limit_right = 320
+limit_bottom = 112
+editor_draw_limits = true
+
+[node name="HUD" parent="." unique_id=903009516 instance=ExtResource("8_ixo2n")]

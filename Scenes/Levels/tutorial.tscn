@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bcv5607ntfvvh" path="res://Scripts/wave.gd" id="6_mnia5"]
 [ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/HUD.tscn" id="11_jovcd"]
 [ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/level_exit.tscn" id="12_mnia5"]
+[ext_resource type="Script" uid="uid://ctpks2q4qqueu" path="res://Scenes/Levels/cameras.gd" id="12_sghjv"]
 
 [sub_resource type="Resource" id="Resource_ppywy"]
 script = ExtResource("6_mnia5")
@@ -22,6 +23,12 @@ metadata/_custom_type_script = "uid://bcv5607ntfvvh"
 script = ExtResource("6_mnia5")
 enemies = Array[NodePath]([NodePath("../Enemies/TurretEnemy")])
 metadata/_custom_type_script = "uid://bcv5607ntfvvh"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7t8w"]
+size = Vector2(286.75, 168.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n00ed"]
+size = Vector2(352, 82.5)
 
 [sub_resource type="LabelSettings" id="LabelSettings_it0lf"]
 font_size = 6
@@ -55,7 +62,7 @@ position = Vector2(11, -353)
 position = Vector2(-201, 23)
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player" unique_id=505177487]
-remote_path = NodePath("../../Camera2D")
+remote_path = NodePath("../../Cameras/Camera2DLeft")
 
 [node name="LaserBridge" parent="." unique_id=509681753 node_paths=PackedStringArray("source") instance=ExtResource("2_idsh5")]
 z_index = -1
@@ -82,13 +89,13 @@ waves = Array[ExtResource("6_mnia5")]([SubResource("Resource_ppywy"), SubResourc
 [node name="Enemies" type="Node2D" parent="." unique_id=1743310425]
 
 [node name="basicEnemy" parent="Enemies" unique_id=42976722 instance=ExtResource("4_mhlsa")]
-position = Vector2(-156, -298)
+position = Vector2(-240, -305)
 
 [node name="basicEnemy2" parent="Enemies" unique_id=1203968916 instance=ExtResource("4_mhlsa")]
-position = Vector2(367, -362)
+position = Vector2(685, -244)
 
 [node name="basicEnemy3" parent="Enemies" unique_id=520934592 instance=ExtResource("4_mhlsa")]
-position = Vector2(666, -281)
+position = Vector2(340, -371)
 
 [node name="TurretEnemy" parent="Enemies" unique_id=320407485 instance=ExtResource("5_l2k66")]
 position = Vector2(689, -70)
@@ -97,17 +104,42 @@ position = Vector2(689, -70)
 position = Vector2(254, -72)
 
 [node name="TurretEnemy3" parent="Enemies" unique_id=319656262 instance=ExtResource("5_l2k66")]
-position = Vector2(219, -365)
+position = Vector2(190, -368)
 
 [node name="HUD" parent="." unique_id=903009516 instance=ExtResource("11_jovcd")]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1536688987]
+[node name="Cameras" type="Node2D" parent="." unique_id=290368484]
+script = ExtResource("12_sghjv")
+
+[node name="Camera2DRight" type="Camera2D" parent="Cameras" unique_id=506877431]
+position = Vector2(-402, 46)
+limit_left = -320
+limit_top = -475
+limit_right = 752
+limit_bottom = 125
+editor_draw_limits = true
+
+[node name="Camera2DLeft" type="Camera2D" parent="Cameras" unique_id=1536688987]
 position = Vector2(-201, 23)
 limit_left = -320
 limit_top = -475
-limit_right = 750
+limit_right = 208
 limit_bottom = 125
 editor_draw_limits = true
+
+[node name="RightTrigger" type="Area2D" parent="Cameras" unique_id=1232769282]
+position = Vector2(198, -338)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cameras/RightTrigger" unique_id=1939947788]
+position = Vector2(-326.375, 41.75)
+shape = SubResource("RectangleShape2D_m7t8w")
+
+[node name="LeftTrigger" type="Area2D" parent="Cameras" unique_id=944695487]
+position = Vector2(105, -345)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cameras/LeftTrigger" unique_id=1564091622]
+position = Vector2(-200, 175.25)
+shape = SubResource("RectangleShape2D_n00ed")
 
 [node name="Label" type="Label" parent="." unique_id=1233891166]
 offset_left = -127.0
