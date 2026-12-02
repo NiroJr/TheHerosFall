@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://bwmfdn52i4svu"]
+
+[ext_resource type="Script" uid="uid://baql77nsqgh5f" path="res://Scripts/basic_enemy.gd" id="1_fecjr"]
+[ext_resource type="Texture2D" uid="uid://d4fe7ijm2twut" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy1.png" id="2_6kac6"]
+[ext_resource type="Shader" uid="uid://by4sak0va4jri" path="res://Scripts/hit_flash.gdshader" id="2_dhrsy"]
+[ext_resource type="Texture2D" uid="uid://cowf82id2ec13" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy2.png" id="3_6cefa"]
+[ext_resource type="Texture2D" uid="uid://darg7jr8cw41y" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy3.png" id="4_6pvwk"]
+[ext_resource type="Texture2D" uid="uid://poyuwxiwy0re" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy4.png" id="5_dhrsy"]
+[ext_resource type="Texture2D" uid="uid://ihh1023nelxp" path="res://Assets/EnemySprites/EnemyAlert/alert1.png" id="6_6cefa"]
+[ext_resource type="Texture2D" uid="uid://dsuhxha8434r6" path="res://Assets/EnemySprites/EnemyAlert/alert2.png" id="8_h7iov"]
+[ext_resource type="Texture2D" uid="uid://sy1mcoa4icfr" path="res://Assets/EnemySprites/EnemyAlert/alert3.png" id="9_n7d1f"]
+[ext_resource type="Texture2D" uid="uid://cpxo8siycg6vl" path="res://Assets/EnemySprites/EnemyAlert/alert4.png" id="10_62ls6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1krrf"]
+resource_local_to_scene = true
+shader = ExtResource("2_dhrsy")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_68yga"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6kac6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6cefa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6pvwk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dhrsy")
+}],
+"loop": 1,
+"name": &"moving",
+"speed": 21.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrik0"]
+size = Vector2(18.125, 14)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecjr"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_it0lf"]
+size = Vector2(24, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6pvwk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_6cefa")
+}],
+"loop": 0,
+"name": &"alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_h7iov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_n7d1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_62ls6")
+}],
+"loop": 1,
+"name": &"stun",
+"speed": 5.0
+}]
+
+[node name="basicEnemy" type="CharacterBody2D" unique_id=42976722]
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_fecjr")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=417532793]
+material = SubResource("ShaderMaterial_1krrf")
+position = Vector2(-1.4305115e-06, -1.4305115e-06)
+sprite_frames = SubResource("SpriteFrames_68yga")
+animation = &"moving"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=399873067]
+scale = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_xrik0")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1558368081]
+offset_left = -12.0
+offset_top = -16.0
+offset_right = 12.0
+offset_bottom = -10.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_fecjr")
+show_percentage = false
+
+[node name="HitBox" type="Area2D" parent="." unique_id=131301359 groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 45
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=637691548]
+scale = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_it0lf")
+
+[node name="Alert" type="AnimatedSprite2D" parent="." unique_id=813022064]
+position = Vector2(0, -28)
+sprite_frames = SubResource("SpriteFrames_6pvwk")
+animation = &"stun"
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bm4o0xwai1isc"]
+[gd_scene format=3 uid="uid://odq7q4oa2d01"]
 
 [ext_resource type="Script" uid="uid://csympr0y5insx" path="res://Scripts/turret_enemy.gd" id="1_et2mp"]
 [ext_resource type="Texture2D" uid="uid://de86k44wuo504" path="res://Assets/EnemySprites/Turret+Bullets/turret1.png" id="2_1y4gf"]

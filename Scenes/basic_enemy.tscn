@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bwmfdn52i4svu"]
+[gd_scene format=3 uid="uid://bk15j4hunnumd"]
 
 [ext_resource type="Script" uid="uid://baql77nsqgh5f" path="res://Scripts/basic_enemy.gd" id="1_fecjr"]
 [ext_resource type="Texture2D" uid="uid://d4fe7ijm2twut" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy1.png" id="2_6kac6"]
