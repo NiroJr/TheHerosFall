@@ -317,7 +317,10 @@ func _parry()-> void:
 
 func _on_parry_area_entered(_area: Area2D) -> void:
 	is_parrying = true
-	hit_stop(hitStopParry)
+	var collide := _area.get_parent()
+	var shooter : Variant = collide.get("shooter")
+	if(shooter == null || !shooter == self):
+		hit_stop(hitStopParry)
 	$SwordSwing/Parry/parry_anim.play("parried")
 	await $SwordSwing/Parry/parry_anim.animation_finished
 	is_parrying = false
@@ -397,12 +400,12 @@ func sword_swing() -> void:
 		shape.set_deferred("disabled", true)
 		combo_step = (combo_step + 1) % 3
 		$SwordSwing.visible = false
+		enemies_hit.clear()
 		if buffered_swing:
 			continue
 		else:
 			break
 	is_swinging = false
-	enemies_hit.clear()
 
 func _on_combo_timeout() -> void:
 	if(!is_swinging):
