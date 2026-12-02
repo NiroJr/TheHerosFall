@@ -11,7 +11,7 @@ func update_trajectory(dir: Vector2, speed: float, delta: float, start_pos: Vect
 	floor_layers = layers
 	var pos := start_pos
 	var vel := dir.normalized() * speed
-	var max_points := 300
+	var max_points := 50
 	var max_bounces := 10
 	var bounce_count := 0
 
