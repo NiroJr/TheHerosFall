@@ -4,6 +4,8 @@ extends ElevationBody
 @onready var main = get_tree().current_scene
 @onready var health_bar = $HealthBar
 
+signal died
+
 const MAX_HEALTH := 100
 const TURRET_ANIMATIONS := [
 	"right",
@@ -34,7 +36,6 @@ var slice := TAU / 8
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	add_to_group("Enemy")
-	$TurretSprite.play("default")
 	health_bar.value = MAX_HEALTH
 	feet = Vector2(0, 10)
 	setup_elevation([$HealthBar, $TurretSprite, $Sprite2D])
@@ -153,7 +154,9 @@ func take_damage(amount: int):
 	health = clampi(health - amount, 0, MAX_HEALTH)
 	health_bar.value = health
 	if health <= 0:
+		died.emit()
 		queue_free()
+		return
 	knockback = -direction * 240
 	is_stunned = true
 	hit_flash(0.2)
