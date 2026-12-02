@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://odq7q4oa2d01"]
+
+[ext_resource type="Script" uid="uid://csympr0y5insx" path="res://Scripts/turret_enemy.gd" id="1_et2mp"]
+[ext_resource type="Texture2D" uid="uid://de86k44wuo504" path="res://Assets/EnemySprites/Turret+Bullets/turret1.png" id="2_1y4gf"]
+[ext_resource type="Shader" uid="uid://by4sak0va4jri" path="res://Scripts/hit_flash.gdshader" id="2_ppywy"]
+[ext_resource type="Texture2D" uid="uid://bgokxejlbhmqy" path="res://Assets/EnemySprites/Turret+Bullets/turret2.png" id="3_soew2"]
+[ext_resource type="Texture2D" uid="uid://cq8grmbro6tp1" path="res://Assets/EnemySprites/Turret+Bullets/turret3.png" id="4_tjr58"]
+[ext_resource type="Texture2D" uid="uid://bt40c4rupsivu" path="res://Assets/EnemySprites/Turret+Bullets/turret5.png" id="5_ppywy"]
+[ext_resource type="Texture2D" uid="uid://c0n65ufgfodeo" path="res://Assets/EnemySprites/Turret+Bullets/turret4.png" id="6_nl20t"]
+[ext_resource type="Texture2D" uid="uid://ihh1023nelxp" path="res://Assets/EnemySprites/EnemyAlert/alert1.png" id="7_soew2"]
+[ext_resource type="Texture2D" uid="uid://dsuhxha8434r6" path="res://Assets/EnemySprites/EnemyAlert/alert2.png" id="9_7hu3b"]
+[ext_resource type="Texture2D" uid="uid://sy1mcoa4icfr" path="res://Assets/EnemySprites/EnemyAlert/alert3.png" id="10_qnpxg"]
+[ext_resource type="Texture2D" uid="uid://cpxo8siycg6vl" path="res://Assets/EnemySprites/EnemyAlert/alert4.png" id="11_s4m2w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qoqqw"]
+resource_local_to_scene = true
+shader = ExtResource("2_ppywy")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i5tie"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1y4gf")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_soew2")
+}],
+"loop": 1,
+"name": &"down_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_tjr58")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ppywy")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_nl20t")
+}],
+"loop": 1,
+"name": &"up_right",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i5tie"]
+size = Vector2(24, 22)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vikc2"]
+radius = 13.038404
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_et2mp"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_68yga"]
+size = Vector2(35, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vikc2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_soew2")
+}],
+"loop": 0,
+"name": &"alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_7hu3b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qnpxg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_s4m2w")
+}],
+"loop": 0,
+"name": &"stun",
+"speed": 5.0
+}]
+
+[node name="TurretEnemy" type="CharacterBody2D" unique_id=320407485]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_et2mp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=282563391]
+material = SubResource("ShaderMaterial_qoqqw")
+sprite_frames = SubResource("SpriteFrames_i5tie")
+animation = &"up_right"
+frame_progress = 0.9700982
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=599427503]
+position = Vector2(-2.3841858e-07, -0.49999988)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_i5tie")
+
+[node name="PlayerDetection" type="Area2D" parent="." unique_id=462406931]
+scale = Vector2(4, 4)
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetection" unique_id=668590451]
+visible = false
+scale = Vector2(6, 6)
+shape = SubResource("CircleShape2D_vikc2")
+
+[node name="RayCast2D" type="RayCast2D" parent="PlayerDetection" unique_id=1269816521 groups=["Enemy"]]
+target_position = Vector2(78, 0)
+collision_mask = 7
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Fire" type="Timer" parent="." unique_id=2014376432]
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=608802613]
+offset_left = -10.0
+offset_top = -13.0
+offset_right = 10.0
+offset_bottom = -9.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_et2mp")
+max_value = 60.0
+show_percentage = false
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1889613140 groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1662275397]
+position = Vector2(-0.25, -1)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_68yga")
+
+[node name="Alert" type="AnimatedSprite2D" parent="." unique_id=18298078]
+position = Vector2(0, -19)
+sprite_frames = SubResource("SpriteFrames_vikc2")
+animation = &"stun"
+
+[connection signal="timeout" from="Fire" to="." method="_on_fire_timeout"]
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
