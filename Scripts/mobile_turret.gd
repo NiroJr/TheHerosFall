@@ -34,10 +34,10 @@ var slice := TAU / 8
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	add_to_group("Enemy")
-	#$TurretSprite.play("default")
+	$TurretSprite.play("default")
 	health_bar.value = MAX_HEALTH
 	feet = Vector2(0, 10)
-	setup_elevation([$HealthBar, $TurretSprite])
+	setup_elevation([$HealthBar, $TurretSprite, $Sprite2D])
 	$PlayerDetection.area_entered.connect(detected)
 	$PlayerDetection.area_exited.connect(_out_of_range)
 	$PlayerDetection/RayCast2D.add_exception(self)
@@ -160,16 +160,11 @@ func take_damage(amount: int):
 
 func hit_flash(duration: float) ->void:
 	var mat := $Sprite2D.material as ShaderMaterial
-	var mat2 := $TurretSprite.material as ShaderMaterial
-	if mat && mat2:
+	if mat:
 		mat.set_shader_parameter("flash", 1.0)
-		mat2.set_shader_parameter("flash", 1.0)
 		var tween := create_tween()
-		var tween2 := create_tween()
 		tween.tween_property(mat, "shader_parameter/flash", 0.0, duration)
-		tween2.tween_property(mat2, "shader_parameter/flash", 0.0, duration)
 		await tween.finished
-
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if player.elevation != elevation:

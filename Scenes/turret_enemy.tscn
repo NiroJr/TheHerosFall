@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bt40c4rupsivu" path="res://Assets/EnemySprites/Turret+Bullets/turret5.png" id="5_ppywy"]
 [ext_resource type="Texture2D" uid="uid://c0n65ufgfodeo" path="res://Assets/EnemySprites/Turret+Bullets/turret4.png" id="6_nl20t"]
 [ext_resource type="Texture2D" uid="uid://ihh1023nelxp" path="res://Assets/EnemySprites/EnemyAlert/alert1.png" id="7_soew2"]
-[ext_resource type="Texture2D" uid="uid://dmh2ey3aw70mi" path="res://Assets/icon.svg" id="8_tjr58"]
+[ext_resource type="Texture2D" uid="uid://dsuhxha8434r6" path="res://Assets/EnemySprites/EnemyAlert/alert2.png" id="9_7hu3b"]
+[ext_resource type="Texture2D" uid="uid://sy1mcoa4icfr" path="res://Assets/EnemySprites/EnemyAlert/alert3.png" id="10_qnpxg"]
+[ext_resource type="Texture2D" uid="uid://cpxo8siycg6vl" path="res://Assets/EnemySprites/EnemyAlert/alert4.png" id="11_s4m2w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qoqqw"]
 resource_local_to_scene = true
@@ -83,7 +85,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_tjr58")
+"texture": ExtResource("9_7hu3b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qnpxg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_s4m2w")
 }],
 "loop": 0,
 "name": &"stun",
@@ -144,7 +152,7 @@ shape = SubResource("RectangleShape2D_68yga")
 [node name="Alert" type="AnimatedSprite2D" parent="." unique_id=18298078]
 position = Vector2(0, -19)
 sprite_frames = SubResource("SpriteFrames_vikc2")
-animation = &"alert"
+animation = &"stun"
 
 [connection signal="timeout" from="Fire" to="." method="_on_fire_timeout"]
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

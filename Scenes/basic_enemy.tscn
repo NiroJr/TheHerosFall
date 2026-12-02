@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://darg7jr8cw41y" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy3.png" id="4_6pvwk"]
 [ext_resource type="Texture2D" uid="uid://poyuwxiwy0re" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy4.png" id="5_dhrsy"]
 [ext_resource type="Texture2D" uid="uid://ihh1023nelxp" path="res://Assets/EnemySprites/EnemyAlert/alert1.png" id="6_6cefa"]
-[ext_resource type="Texture2D" uid="uid://dmh2ey3aw70mi" path="res://Assets/icon.svg" id="7_6pvwk"]
+[ext_resource type="Texture2D" uid="uid://dsuhxha8434r6" path="res://Assets/EnemySprites/EnemyAlert/alert2.png" id="8_h7iov"]
+[ext_resource type="Texture2D" uid="uid://sy1mcoa4icfr" path="res://Assets/EnemySprites/EnemyAlert/alert3.png" id="9_n7d1f"]
+[ext_resource type="Texture2D" uid="uid://cpxo8siycg6vl" path="res://Assets/EnemySprites/EnemyAlert/alert4.png" id="10_62ls6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1krrf"]
 resource_local_to_scene = true
@@ -61,7 +63,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_6pvwk")
+"texture": ExtResource("8_h7iov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_n7d1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_62ls6")
 }],
 "loop": 1,
 "name": &"stun",
@@ -102,6 +110,6 @@ shape = SubResource("RectangleShape2D_it0lf")
 [node name="Alert" type="AnimatedSprite2D" parent="." unique_id=813022064]
 position = Vector2(0, -28)
 sprite_frames = SubResource("SpriteFrames_6pvwk")
-animation = &"alert"
+animation = &"stun"
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

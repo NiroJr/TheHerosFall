@@ -46,6 +46,9 @@ tile_map_data = PackedByteArray("AAAAAPn/AQAEAAQAAAAAAPj/AQAEAAIAAAD///n/AQAEAAQ
 [node name="Player" parent="." unique_id=481447577 instance=ExtResource("5_tospq")]
 position = Vector2(-20, 47)
 
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player" unique_id=505177487]
+remote_path = NodePath("../../Camera2D")
+
 [node name="LaserBridge" parent="." unique_id=509681753 node_paths=PackedStringArray("source") instance=ExtResource("2_idsh5")]
 z_index = -1
 tile_map_data = PackedByteArray("AAAFAOr/AQAAAAgAAAAGAOr/AQAKAAMAAAAHAOr/AQAKAAMAAAAIAOr/AQAKAAMAAAAIAOv/AQAKAAUAAAAJAOv/AQAAAAMAAAAJAOr/AQAAAAEAAAAHAOv/AQAKAAUAAAAGAOv/AQAKAAUAAAAFAOv/AQAAAAoAAAA=")
@@ -92,3 +95,11 @@ position = Vector2(219, -365)
 position = Vector2(11, -353)
 
 [node name="HUD" parent="." unique_id=903009516 instance=ExtResource("11_jovcd")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1536688987]
+position = Vector2(-20, 47)
+limit_left = -320
+limit_top = -475
+limit_right = 750
+limit_bottom = 125
+editor_draw_limits = true

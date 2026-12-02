@@ -13,4 +13,4 @@ func _on_body_entered(body: Node2D) -> void:
 	if next_level.is_empty():
 		push_warning("LevelExit: no next_level set")
 		return
-	get_tree().change_scene_to_file.call_deferred(next_level)
+	GameManager.load_level(next_level)

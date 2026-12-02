@@ -77,6 +77,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			dir = dir + PI
 			global_rotation = global_rotation+ PI
 			self.enemy_projectile = false
+		elif(area.is_in_group("Combo1") || area.is_in_group("Combo2") || area.is_in_group("Combo3")):
+			queue_free()
 		elif(area.is_in_group("Enemy") && collide != shooter):
 			queue_free()
 	elif(area.is_in_group("Enemy")):

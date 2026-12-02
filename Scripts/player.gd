@@ -45,6 +45,8 @@ var knockback := Vector2.ZERO
 var knocked := false
 var camera_shake := 0.0
 var iframes := 0.0
+var pause_block_timer := 0.0
+var was_paused := false
 
 #temporary 
 var enemyHitKnockback = 300
@@ -164,6 +166,16 @@ const crossSlash_Animations := [
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
+	var is_paused_now := get_tree().paused
+	if is_paused_now:
+		was_paused = true
+		return
+	if was_paused:
+		was_paused = false
+		pause_block_timer = 0.15
+	if pause_block_timer > 0.0:
+		pause_block_timer = move_toward(pause_block_timer, 0.0, _delta)
+		return
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	if(iframes > 0.0):
 		iframes = move_toward(iframes, 0.0, _delta)

@@ -1368,6 +1368,7 @@ size = Vector2(34, 45)
 bg_color = Color(1, 0, 0, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=481447577]
+process_mode = 1
 collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_onrkg")
@@ -1459,6 +1460,7 @@ wait_time = 0.5
 ignore_time_scale = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=931367381]
+enabled = false
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=818818796]
 

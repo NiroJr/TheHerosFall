@@ -12,7 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://bt40c4rupsivu" path="res://Assets/EnemySprites/Turret+Bullets/turret5.png" id="9_qoqqw"]
 [ext_resource type="Texture2D" uid="uid://c0n65ufgfodeo" path="res://Assets/EnemySprites/Turret+Bullets/turret4.png" id="10_3cus0"]
 [ext_resource type="Texture2D" uid="uid://ihh1023nelxp" path="res://Assets/EnemySprites/EnemyAlert/alert1.png" id="11_fhkba"]
-[ext_resource type="Texture2D" uid="uid://dmh2ey3aw70mi" path="res://Assets/icon.svg" id="12_7fcl2"]
+[ext_resource type="Texture2D" uid="uid://dsuhxha8434r6" path="res://Assets/EnemySprites/EnemyAlert/alert2.png" id="13_8tom7"]
+[ext_resource type="Texture2D" uid="uid://sy1mcoa4icfr" path="res://Assets/EnemySprites/EnemyAlert/alert3.png" id="14_yj83f"]
+[ext_resource type="Texture2D" uid="uid://cpxo8siycg6vl" path="res://Assets/EnemySprites/EnemyAlert/alert4.png" id="15_bf7df"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dhrsy"]
 resource_local_to_scene = true
@@ -117,8 +119,14 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 5.0,
-"texture": ExtResource("12_7fcl2")
+"duration": 1.0,
+"texture": ExtResource("13_8tom7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_yj83f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_bf7df")
 }],
 "loop": 0,
 "name": &"stun",
@@ -136,6 +144,7 @@ position = Vector2(-1.4305115e-06, -1.4305115e-06)
 sprite_frames = SubResource("SpriteFrames_68yga")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=399873067]
+visible = false
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_xrik0")
 
@@ -148,6 +157,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_fecjr")
 show_percentage = false
 
 [node name="HitBox" type="Area2D" parent="." unique_id=131301359 groups=["Enemy"]]
+visible = false
 collision_layer = 4
 collision_mask = 45
 
@@ -156,12 +166,14 @@ scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_it0lf")
 
 [node name="TurretSprite" type="AnimatedSprite2D" parent="." unique_id=1559927905]
+z_index = 1
 material = SubResource("ShaderMaterial_3cus0")
 position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_8tom7")
-animation = &"down"
+animation = &"down_right"
 
 [node name="PlayerDetection" type="Area2D" parent="." unique_id=1981254681]
+visible = false
 scale = Vector2(3.5, 3.5)
 collision_layer = 16
 
@@ -180,7 +192,7 @@ collide_with_bodies = false
 [node name="Alert" type="AnimatedSprite2D" parent="." unique_id=1806522953]
 position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_7fcl2")
-animation = &"alert"
+animation = &"stun"
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="timeout" from="Fire" to="." method="_on_fire_timeout"]
