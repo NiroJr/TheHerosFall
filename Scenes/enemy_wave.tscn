@@ -32,3 +32,4 @@ sprite_frames = SubResource("SpriteFrames_it0lf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1793741825]
 shape = SubResource("RectangleShape2D_it0lf")
+disabled = true
