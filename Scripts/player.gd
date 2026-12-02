@@ -60,7 +60,7 @@ var health:
 	set(value):
 		PlayerData.health = value
 
-@onready var health_bar : ProgressBar = $HUD/HealthBar
+@onready var health_bar : TextureProgressBar = $HUD/HealthBar
 
 var enemies_hit: Array[Node] = []
 
@@ -69,6 +69,7 @@ var enemies_hit: Array[Node] = []
 func _ready() -> void:
 	$SwordSwing.visible = false
 	add_to_group("player")
+	health_bar.max_value = max_health
 	health_bar.value = health
 	$SwordSwing/Combo1/CollisionShape2D.set_deferred("disabled", true)
 	$SwordSwing/Combo2/CollisionShape2D.set_deferred("disabled", true)

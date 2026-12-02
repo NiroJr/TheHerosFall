@@ -219,6 +219,9 @@
 [ext_resource type="Texture2D" uid="uid://dkifjwbut3250" path="res://Assets/MCSprites/attackSprites/fireAttack18.png" id="171_7rs8m"]
 [ext_resource type="Texture2D" uid="uid://cc75oubkjksn2" path="res://Assets/MCSprites/attackSprites/fireAttack19.png" id="172_7s2nw"]
 [ext_resource type="Texture2D" uid="uid://cmd6e2trvonop" path="res://Assets/MCSprites/attackSprites/fireAttack20.png" id="173_6kbb5"]
+[ext_resource type="Texture2D" uid="uid://bq7yig5u3id0w" path="res://Assets/Menus+UI/healthBar3.png" id="216_ccrn4"]
+[ext_resource type="Texture2D" uid="uid://idsbfgpvvprh" path="res://Assets/Menus+UI/healthBar2.png" id="217_w6sri"]
+[ext_resource type="Texture2D" uid="uid://b0w5ebx6cuew2" path="res://Assets/Menus+UI/healthBar4.png" id="218_glhg8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_it0lf"]
 size = Vector2(28, 54)
@@ -1364,9 +1367,6 @@ radius = 23.021729
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r7t2e"]
 size = Vector2(34, 45)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gbba"]
-bg_color = Color(1, 0, 0, 1)
-
 [node name="Player" type="CharacterBody2D" unique_id=481447577]
 process_mode = 1
 collision_mask = 2
@@ -1464,14 +1464,14 @@ enabled = false
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=818818796]
 
-[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=2122394639]
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 121.0
-offset_bottom = 28.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_8gbba")
-max_value = 200.0
-show_percentage = false
+[node name="HealthBar" type="TextureProgressBar" parent="HUD" unique_id=1213025506]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+texture_under = ExtResource("216_ccrn4")
+texture_over = ExtResource("217_w6sri")
+texture_progress = ExtResource("218_glhg8")
 
 [node name="ShootCooldown" type="Timer" parent="." unique_id=1339821598]
 wait_time = 0.7
