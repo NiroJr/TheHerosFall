@@ -95,6 +95,7 @@ func detected(body: Area2D) -> void:
 	if body.is_in_group("PlayerHitBox"):
 		player_box = body
 		$Alert.visible = true
+		health_bar.texture_over = preload("res://Assets/Menus+UI/healthBar7.png")
 		$Alert.play("alert")
 		alerted = true
 		await $Alert.animation_finished
@@ -108,6 +109,7 @@ func _out_of_range(body: Area2D) -> void:
 	if body == player_box and to_box.length() > 6 * 13.04:
 		player_box = null
 		line_of_sight = false
+		health_bar.texture_over = preload("res://Assets/Menus+UI/healthBar8.png")
 
 
 func check_sight_line() -> void:
@@ -152,6 +154,7 @@ func _on_fire_timeout() -> void:
 func take_damage(amount: int):
 	health = clampi(health - amount, 0, MAX_HEALTH)
 	health_bar.value = health
+	health_bar.max_value = MAX_HEALTH
 	if health <= 0:
 		queue_free()
 	knockback = -direction * 240

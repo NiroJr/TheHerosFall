@@ -7,8 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://darg7jr8cw41y" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy3.png" id="4_6pvwk"]
 [ext_resource type="Texture2D" uid="uid://poyuwxiwy0re" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy4.png" id="5_dhrsy"]
 [ext_resource type="Texture2D" uid="uid://ihh1023nelxp" path="res://Assets/EnemySprites/EnemyAlert/alert1.png" id="6_6cefa"]
+[ext_resource type="Texture2D" uid="uid://35caybnip3pi" path="res://Assets/Menus+UI/healthBar6.png" id="7_yy8k8"]
 [ext_resource type="Texture2D" uid="uid://dsuhxha8434r6" path="res://Assets/EnemySprites/EnemyAlert/alert2.png" id="8_h7iov"]
+[ext_resource type="Texture2D" uid="uid://nusbw31602wy" path="res://Assets/Menus+UI/healthBar5.png" id="8_icoi7"]
 [ext_resource type="Texture2D" uid="uid://sy1mcoa4icfr" path="res://Assets/EnemySprites/EnemyAlert/alert3.png" id="9_n7d1f"]
+[ext_resource type="Texture2D" uid="uid://cdjoquryenfvt" path="res://Assets/Menus+UI/healthBar8.png" id="9_q0hw3"]
 [ext_resource type="Texture2D" uid="uid://cpxo8siycg6vl" path="res://Assets/EnemySprites/EnemyAlert/alert4.png" id="10_62ls6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1krrf"]
@@ -44,9 +47,6 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrik0"]
 size = Vector2(18.125, 14)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecjr"]
-bg_color = Color(1, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_it0lf"]
 size = Vector2(24, 18)
@@ -91,13 +91,16 @@ animation = &"moving"
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_xrik0")
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=1558368081]
-offset_left = -12.0
-offset_top = -16.0
-offset_right = 12.0
-offset_bottom = -10.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_fecjr")
-show_percentage = false
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1000867883]
+texture_filter = 1
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 39.0
+offset_bottom = 87.0
+scale = Vector2(0.75, 0.75)
+texture_under = ExtResource("7_yy8k8")
+texture_over = ExtResource("8_icoi7")
+texture_progress = ExtResource("9_q0hw3")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=131301359 groups=["Enemy"]]
 collision_layer = 4

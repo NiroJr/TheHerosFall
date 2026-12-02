@@ -37,6 +37,7 @@ func _ready() -> void:
 	$PlayerDetection/RayCast2D.add_exception(self)
 	$Alert.visible = false
 	health_bar.value = MAX_HEALTH
+	health_bar.max_value = MAX_HEALTH
 	feet = Vector2(0, 5)
 	setup_elevation()
 
@@ -62,6 +63,7 @@ func _physics_process(_delta: float) -> void:
 func detected(body: Area2D) -> void:
 	if(body.is_in_group("PlayerHitBox")):
 		player = body
+		health_bar.texture_over = preload("res://Assets/Menus+UI/healthBar7.png")
 		$Alert.visible = true
 		$Alert.play("alert")
 		alerted = true
@@ -84,10 +86,13 @@ func _outOfRange(body: Area2D) -> void:
 	if body == player and to_player.length() > MAX_RANGE:
 		player = null
 		line_of_sight = false
+		health_bar.texture_over = preload("res://Assets/Menus+UI/healthBar8.png")
+
 
 func _lose_player() -> void:
 	player = null
 	line_of_sight = false
+	health_bar.texture_over = preload("res://Assets/Menus+UI/healthBar8.png")
 
 func check_sight_line() -> void:
 	
