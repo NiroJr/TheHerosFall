@@ -53,7 +53,7 @@ tile_map_data = PackedByteArray("AAAFAPD/AQAFAAQAAAAEAPD/AQAEAAQAAAADAPD/AQAEAAQ
 position = Vector2(-76, 16)
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player" unique_id=934961045]
-remote_path = NodePath("../../Camera2D")
+remote_path = NodePath("../../Camera2DLeft")
 
 [node name="enemies" type="Node2D" parent="." unique_id=1761964413]
 
@@ -124,7 +124,7 @@ wires = NodePath("../Wires")
 
 [node name="HUD" parent="." unique_id=903009516 instance=ExtResource("11_u40f0")]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=906323030]
+[node name="Camera2DLeft" type="Camera2D" parent="." unique_id=906323030]
 position = Vector2(-76, 16)
 limit_left = -178
 limit_top = -240

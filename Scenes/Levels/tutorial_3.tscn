@@ -47,7 +47,6 @@ limit_right = 480
 limit_bottom = 240
 
 [node name="HUD" parent="." unique_id=903009516 instance=ExtResource("3_672wp")]
-visible = false
 
 [node name="Switch" parent="." unique_id=1056936827 instance=ExtResource("4_13r2m")]
 position = Vector2(262, 15)
