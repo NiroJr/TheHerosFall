@@ -97,5 +97,6 @@ limit_bottom = 304
 editor_draw_limits = true
 
 [node name="LevelExit" parent="." unique_id=1531800044 instance=ExtResource("9_bsdwa")]
-position = Vector2(568, -361)
-next_level = "uid://cormwj34mr3xx"
+position = Vector2(576, -359)
+scale = Vector2(1.28, 1.28)
+next_level = "uid://bumn2fgq40q03"
