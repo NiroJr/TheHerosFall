@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8hak1yii1dei"
+path="res://.godot/imported/gothic gospel type beat_snippet.mp3-55683ff845bcf1bc7ba77d4dce61d2b0.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound/gothic gospel type beat_snippet.mp3"
+dest_files=["res://.godot/imported/gothic gospel type beat_snippet.mp3-55683ff845bcf1bc7ba77d4dce61d2b0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

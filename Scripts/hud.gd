@@ -21,7 +21,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if focused is BaseButton and not focused.disabled:
 			vp.set_input_as_handled()
 			focused.emit_signal("pressed")
-			#get_viewport().set_input_as_handled()
 
 func _on_game_paused(paused: bool) -> void:
 	pause_menu.visible = paused
