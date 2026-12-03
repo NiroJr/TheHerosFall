@@ -111,6 +111,7 @@ sources = [NodePath("../enemy_wave")]
 position = Vector2(90, -40)
 motion_mode = 1
 waves = Array[ExtResource("6_8qsmg")]([SubResource("Resource_hqjws"), SubResource("Resource_56c53"), SubResource("Resource_oc7uw"), SubResource("Resource_0x4y1")])
+trigger_radius = 500.0
 
 [node name="door" parent="." unique_id=2050610732 node_paths=PackedStringArray("wires") instance=ExtResource("8_blpqv")]
 position = Vector2(112, -203)
