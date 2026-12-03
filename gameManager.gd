@@ -96,6 +96,7 @@ func load_level(level_path: String) -> void:
 func change_level(level_path: String) -> void:
 	if level_path.is_empty():
 		return
+	_remove_hud()
 	get_tree().paused = false
 	current_level_path = level_path
 	var err := get_tree().change_scene_to_file(level_path)
