@@ -64,7 +64,8 @@ func _explode()-> void:
 	for area in self.get_overlapping_areas():
 		if area != null && area.is_in_group("PlayerHitBox"):
 			area.get_parent().take_damage(50)
-	player._shake(20)
+	var camera := get_viewport().get_camera_2d()
+	camera._shake(20)
 	await $AnimatedSprite2D.animation_finished
 	if is_instance_valid(target_node):
 		target_node.visible = false

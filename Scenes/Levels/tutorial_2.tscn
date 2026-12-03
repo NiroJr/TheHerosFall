@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ci18wdckv44mw" path="res://Scenes/Enemies/rocket_enemy.tscn" id="6_8nive"]
 [ext_resource type="PackedScene" uid="uid://bm4o0xwai1isc" path="res://Scenes/Enemies/turret_enemy.tscn" id="7_8nive"]
 [ext_resource type="PackedScene" uid="uid://bwmfdn52i4svu" path="res://Scenes/Enemies/basic_enemy.tscn" id="8_bsdwa"]
+[ext_resource type="Script" uid="uid://bar0lugkv75a3" path="res://Scripts/camera_2d.gd" id="9_32ybe"]
 [ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/level_exit.tscn" id="9_bsdwa"]
 
 [sub_resource type="Gradient" id="Gradient_bsdwa"]
@@ -112,6 +113,7 @@ limit_top = -475
 limit_right = 570
 limit_bottom = 304
 editor_draw_limits = true
+script = ExtResource("9_32ybe")
 
 [node name="LevelExit" parent="." unique_id=1531800044 instance=ExtResource("9_bsdwa")]
 position = Vector2(576, -359)

@@ -1426,7 +1426,7 @@ shape = SubResource("CircleShape2D_fkwtr")
 
 [node name="SwordAnimation" type="AnimatedSprite2D" parent="SwordSwing/Combo2" unique_id=1949784242]
 sprite_frames = SubResource("SpriteFrames_i5tie")
-animation = &"Combo3"
+animation = &"parry"
 flip_v = true
 
 [node name="Combo3" type="Area2D" parent="SwordSwing" unique_id=44817697 groups=["Combo3"]]
