@@ -14,4 +14,4 @@ func _on_player_died() -> void:
 	quit_button.grab_focus()
 
 func _on_quit_pressed() -> void:
-	GameManager.quit_game()
+	GameManager.change_level(first_level)

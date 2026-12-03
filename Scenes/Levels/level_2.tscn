@@ -31,6 +31,33 @@ script = ExtResource("6_8qsmg")
 enemies = Array[NodePath]([NodePath("../enemies/mobileTurret"), NodePath("../enemies/mobileTurret2"), NodePath("../enemies/mobileTurret3"), NodePath("../enemies/mobileTurret4"), NodePath("../enemies/mobileTurret5")])
 metadata/_custom_type_script = "uid://bcv5607ntfvvh"
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_i5tie"]
+resource_local_to_scene = true
+normal = Vector2(0.021733996, 0.9997638)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vikc2"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xrrqc"]
+normal = Vector2(0.6866235, -0.7270132)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rimce"]
+normal = Vector2(0.70710677, 0.70710677)
+distance = -40.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_m4sxw"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_i2q54"]
+normal = Vector2(-0.70710677, -0.70710677)
+distance = -2.8284273
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hhue3"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4rh3o"]
+normal = Vector2(-0.7175807, 0.6964754)
+distance = -32.69213
+
 [node name="Level2" type="Node2D" unique_id=950313308]
 
 [node name="Ground2" parent="." unique_id=1104582814 instance=ExtResource("1_oylv5")]
@@ -131,3 +158,62 @@ limit_top = -240
 limit_right = 367
 limit_bottom = 102
 editor_draw_limits = true
+
+[node name="Bounds" type="Node2D" parent="." unique_id=1882827354]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Bounds" unique_id=1024478019]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D" unique_id=1232636953]
+position = Vector2(-159, -209)
+shape = SubResource("WorldBoundaryShape2D_i5tie")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Bounds" unique_id=1157099373]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D2" unique_id=430878205]
+position = Vector2(-176, -48)
+shape = SubResource("WorldBoundaryShape2D_vikc2")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Bounds" unique_id=954500718]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D3" unique_id=1962342326]
+position = Vector2(-166, 93)
+shape = SubResource("WorldBoundaryShape2D_xrrqc")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Bounds" unique_id=925151451]
+position = Vector2(-132, -77)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D4" unique_id=1814841345]
+position = Vector2(-3, -98)
+shape = SubResource("WorldBoundaryShape2D_rimce")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="Bounds" unique_id=1535024415]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D5" unique_id=1445835371]
+position = Vector2(55, 95)
+shape = SubResource("WorldBoundaryShape2D_m4sxw")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="Bounds" unique_id=312540423]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D6" unique_id=1414737300]
+position = Vector2(356, 89)
+shape = SubResource("WorldBoundaryShape2D_i2q54")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="Bounds" unique_id=1346408037]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D7" unique_id=316920831]
+position = Vector2(366, -66)
+shape = SubResource("WorldBoundaryShape2D_hhue3")
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="Bounds" unique_id=1144403404]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D8" unique_id=38716673]
+position = Vector2(330, -183)
+shape = SubResource("WorldBoundaryShape2D_4rh3o")
