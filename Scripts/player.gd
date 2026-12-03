@@ -305,7 +305,7 @@ func _parry()-> void:
 	var shape = parry.get_node("CollisionShape2D")
 	var anim = parry.get_node(("parry_anim"))
 	anim.play("parry")
-	while (anim.is_playing() && anim.frame < 4):
+	while (anim.is_playing() && anim.frame < 2):
 		await anim.frame_changed
 	if(anim.is_playing()):
 		shape.set_deferred("disabled", false)

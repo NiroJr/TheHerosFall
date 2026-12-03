@@ -158,6 +158,19 @@ label_settings = SubResource("LabelSettings_it0lf")
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="Label" type="Label" parent="Label" unique_id=1865993521]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -338.0
+offset_right = 101.0
+offset_bottom = -315.0
+theme_override_font_sizes/font_size = 6
+text = "Hit switch with attacks to change its energy
+"
+label_settings = SubResource("LabelSettings_it0lf")
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="Label2" type="Label" parent="." unique_id=352043871]
 offset_left = 21.0
 offset_top = -191.0
@@ -170,10 +183,10 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="Label3" type="Label" parent="." unique_id=1406613682]
-offset_left = 455.0
-offset_top = -301.0
-offset_right = 554.0
-offset_bottom = -278.0
+offset_left = 445.0
+offset_top = -199.0
+offset_right = 544.0
+offset_bottom = -176.0
 theme_override_font_sizes/font_size = 6
 text = "Press E or B to parry projectiles and attacks"
 label_settings = SubResource("LabelSettings_it0lf")
