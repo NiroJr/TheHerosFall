@@ -21,6 +21,7 @@ func _ready():
 	add_to_group("Enemy")
 	$Sprite2D.play("default")
 	$Alert.visible = false
+	health_bar.max_value = MAX_HEALTH
 	health_bar.value = MAX_HEALTH
 	feet = Vector2(0, 10)
 	setup_elevation([$Sprite2D, $HealthBar])
@@ -44,6 +45,7 @@ func _physics_process(delta):
 	else:
 		velocity = Vector2.ZERO
 		not_alerted = true
+		health_bar.texture_progress=preload("res://Assets/Menus+UI/healthBar8.png")
  
 	if(velocity == Vector2.ZERO):
 		$Sprite2D.animation = "default"
@@ -91,6 +93,7 @@ func alerted() -> void:
 		await get_tree().create_timer(1.0).timeout
 		_alerted = false
 		$Alert.visible = false
+		health_bar.texture_progress=preload("res://Assets/Menus+UI/healthBar7.png")
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if player.elevation != elevation:

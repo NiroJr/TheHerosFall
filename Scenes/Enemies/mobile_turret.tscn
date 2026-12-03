@@ -7,8 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://darg7jr8cw41y" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy3.png" id="4_bqgr7"]
 [ext_resource type="Texture2D" uid="uid://poyuwxiwy0re" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy4.png" id="5_343a0"]
 [ext_resource type="Texture2D" uid="uid://de86k44wuo504" path="res://Assets/EnemySprites/Turret+Bullets/turret1.png" id="6_fpam8"]
+[ext_resource type="Texture2D" uid="uid://35caybnip3pi" path="res://Assets/Menus+UI/healthBar6.png" id="7_bt3yt"]
 [ext_resource type="Texture2D" uid="uid://bgokxejlbhmqy" path="res://Assets/EnemySprites/Turret+Bullets/turret2.png" id="7_fhkba"]
 [ext_resource type="Texture2D" uid="uid://cq8grmbro6tp1" path="res://Assets/EnemySprites/Turret+Bullets/turret3.png" id="8_7fcl2"]
+[ext_resource type="Texture2D" uid="uid://nusbw31602wy" path="res://Assets/Menus+UI/healthBar5.png" id="8_ndics"]
+[ext_resource type="Texture2D" uid="uid://cdjoquryenfvt" path="res://Assets/Menus+UI/healthBar8.png" id="9_0wkla"]
 [ext_resource type="Texture2D" uid="uid://bt40c4rupsivu" path="res://Assets/EnemySprites/Turret+Bullets/turret5.png" id="9_qoqqw"]
 [ext_resource type="Texture2D" uid="uid://c0n65ufgfodeo" path="res://Assets/EnemySprites/Turret+Bullets/turret4.png" id="10_3cus0"]
 [ext_resource type="Texture2D" uid="uid://ihh1023nelxp" path="res://Assets/EnemySprites/EnemyAlert/alert1.png" id="11_fhkba"]
@@ -49,9 +52,6 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrik0"]
 size = Vector2(18.125, 14)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecjr"]
-bg_color = Color(1, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_it0lf"]
 size = Vector2(24, 18)
@@ -148,13 +148,16 @@ visible = false
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_xrik0")
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=1558368081]
-offset_left = -12.0
-offset_top = -16.0
-offset_right = 12.0
-offset_bottom = -10.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_fecjr")
-show_percentage = false
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1666844996]
+texture_filter = 1
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 39.0
+offset_bottom = 87.0
+scale = Vector2(0.75, 0.75)
+texture_under = ExtResource("7_bt3yt")
+texture_over = ExtResource("8_ndics")
+texture_progress = ExtResource("9_0wkla")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=131301359 groups=["Enemy"]]
 visible = false
