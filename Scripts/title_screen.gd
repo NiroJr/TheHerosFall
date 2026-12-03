@@ -13,10 +13,11 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Controller_accept"):
-		var focused := get_viewport().gui_get_focus_owner()
+		var vp := get_viewport()
+		var focused := vp.gui_get_focus_owner()
 		if focused is BaseButton and not focused.disabled:
+			vp.set_input_as_handled()
 			focused.emit_signal("pressed")
-			get_viewport().set_input_as_handled()
 
 func _on_play_pressed() -> void:
 	GameManager.start_new_game(first_level)
