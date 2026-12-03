@@ -92,3 +92,6 @@ func _tile_data_runtime_update(coords: Vector2i, tile_data: TileData) -> void:
 		tile_data.y_sort_origin = face_offsets[coords]
 	if cell_groups.has(coords) and faded_groups.has(cell_groups[coords]):
 		tile_data.modulate.a *= fade_alpha
+		var count := tile_data.get_occluder_polygons_count(0)
+		for i in range(count):
+			tile_data.set_occluder_polygon(0, i, OccluderPolygon2D.new())
