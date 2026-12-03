@@ -184,3 +184,8 @@ autowrap_mode = 2
 position = Vector2(701, 48)
 scale = Vector2(2, 2)
 next_level = "uid://d0mxpt2cyis8l"
+
+[node name="LevelExit2" parent="." unique_id=1869285994 instance=ExtResource("12_mnia5")]
+position = Vector2(-204, 194)
+scale = Vector2(2, 2)
+next_level = "uid://q3ak4w7m6jb3"

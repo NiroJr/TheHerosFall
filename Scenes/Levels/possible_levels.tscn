@@ -36,3 +36,6 @@ next_level = "uid://b4xbjhyvavi3e"
 [node name="LevelExit5" parent="." unique_id=1717685435 instance=ExtResource("3_wsibe")]
 position = Vector2(272, -74)
 next_level = "uid://cormwj34mr3xx"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1780695276]
+position = Vector2(62, -46)
