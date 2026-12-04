@@ -33,7 +33,7 @@ var dashDistance = 125
 var dashTime = 0.35
 
 var hitStopParry = 0.3
-var parryCooldown = 0.35
+var parryCooldown = 0.5
 var parryStartUpFrame = 0
 var canParry := true
 
