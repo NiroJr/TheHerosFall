@@ -31,7 +31,11 @@ var attack_dash_dur := 0.2
 var dash_dir = Vector2(0,0)
 var dashDistance = 125
 var dashTime = 0.35
+
 var hitStopParry = 0.3
+var parryCooldown = 0.35
+var parryStartUpFrame = 0
+var canParry := true
 
 var slashKnockback = 280
 var crossSlashKnockback = 425
@@ -293,9 +297,12 @@ func _dash(dist: int, speed: float)-> void:
 	can_dash = true
 	
 func _parry()-> void:
-	if(is_dashing):
+	#condtion for parry
+	if(is_dashing or is_parrying or not canParry):
 		return
 	is_parrying = true
+	canParry = true
+	#parry object
 	var parry : Node2D = $SwordSwing/Parry
 	$SwordSwing.visible = true
 	$SwordSwing/Combo1.visible = false
@@ -303,17 +310,25 @@ func _parry()-> void:
 	$SwordSwing/Combo3.visible = false
 	parry.visible = true
 	var shape = parry.get_node("CollisionShape2D")
+	
+	#Animation, parry starts at frame 1
 	var anim = parry.get_node(("parry_anim"))
 	anim.play("parry")
-	while (anim.is_playing() && anim.frame < 2):
+	while (anim.is_playing() && anim.frame <= parryStartUpFrame):
 		await anim.frame_changed
 	if(anim.is_playing()):
 		shape.set_deferred("disabled", false)
+	
+	#end of parry animation
 	await anim.animation_finished
 	$SwordSwing.visible = false
 	parry.visible = false
 	shape.set_deferred("disabled", true)
 	is_parrying = false
+	
+	#cooldown 
+	await get_tree().create_timer(parryCooldown).timeout
+	canParry = true
 
 func _on_parry_area_entered(_area: Area2D) -> void:
 	is_parrying = true

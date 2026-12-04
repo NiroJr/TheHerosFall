@@ -120,13 +120,11 @@ scale = Vector2(4, 4)
 collision_layer = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetection" unique_id=668590451]
-visible = false
-scale = Vector2(5, 5)
+scale = Vector2(4.25, 4.25)
 shape = SubResource("CircleShape2D_vikc2")
 
 [node name="RayCast2D" type="RayCast2D" parent="PlayerDetection" unique_id=1269816521 groups=["Enemy"]]
-visible = false
-target_position = Vector2(66, 0)
+target_position = Vector2(60, 0)
 collision_mask = 7
 collide_with_areas = true
 collide_with_bodies = false

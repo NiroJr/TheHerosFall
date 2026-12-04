@@ -1341,19 +1341,19 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.5,
+"duration": 2.0,
 "texture": ExtResource("11_qpa8y")
 }, {
-"duration": 1.5,
+"duration": 3.0,
 "texture": ExtResource("12_sbwqj")
 }, {
-"duration": 1.5,
+"duration": 3.0,
 "texture": ExtResource("13_xwi16")
 }, {
-"duration": 2.0,
+"duration": 3.0,
 "texture": ExtResource("15_ph33w")
 }, {
-"duration": 12.0,
+"duration": 3.0,
 "texture": ExtResource("14_sweqm")
 }],
 "loop": 0,
@@ -1412,7 +1412,7 @@ shape = SubResource("CircleShape2D_fhkba")
 
 [node name="SwordAnimation" type="AnimatedSprite2D" parent="SwordSwing/Combo1" unique_id=1568799830]
 sprite_frames = SubResource("SpriteFrames_i5tie")
-animation = &"Combo3"
+animation = &"parry"
 
 [node name="Combo2" type="Area2D" parent="SwordSwing" unique_id=162041491 groups=["Combo2"]]
 visible = false
