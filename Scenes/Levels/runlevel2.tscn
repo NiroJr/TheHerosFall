@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c66xs6ovif7j1" path="res://Scenes/Puzzle elemets/laser_bridge.tscn" id="2_qves8"]
 [ext_resource type="PackedScene" uid="uid://dqp6hhsrl2vc0" path="res://Scenes/Puzzle elemets/switch.tscn" id="3_hn7mg"]
 [ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/Player/player.tscn" id="4_h50e4"]
-[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/Menus+HUD+meters/HUD.tscn" id="5_qves8"]
+[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/HUD.tscn" id="5_qves8"]
 [ext_resource type="PackedScene" uid="uid://bm4o0xwai1isc" path="res://Scenes/Enemies/turret_enemy.tscn" id="6_hn7mg"]
 [ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/Puzzle elemets/level_exit.tscn" id="7_h50e4"]
 

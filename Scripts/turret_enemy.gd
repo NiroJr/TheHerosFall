@@ -115,6 +115,7 @@ func check_sight_line() -> void:
 func shoot() -> void:
 	can_shoot = false
 	var instance = projectile.instantiate()
+	#add_child(instance)
 	var angle = (player.global_position - global_position).angle()
 	instance.dir = angle        
 	instance.spawnPos = global_position
