@@ -1,15 +1,15 @@
 [gd_scene format=4 uid="uid://d0mxpt2cyis8l"]
 
-[ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/ground.tscn" id="1_38aix"]
-[ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/player.tscn" id="2_g662n"]
-[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/HUD.tscn" id="3_ompxt"]
+[ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/Ground/ground.tscn" id="1_38aix"]
+[ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/Player/player.tscn" id="2_g662n"]
+[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/Menus+HUD+meters/HUD.tscn" id="3_ompxt"]
 [ext_resource type="PackedScene" uid="uid://dqp6hhsrl2vc0" path="res://Scenes/Puzzle elemets/switch.tscn" id="4_dr8a5"]
 [ext_resource type="PackedScene" uid="uid://dnneyajyj3b8v" path="res://Scenes/Puzzle elemets/wires.tscn" id="5_duxgy"]
 [ext_resource type="PackedScene" uid="uid://ci18wdckv44mw" path="res://Scenes/Enemies/rocket_enemy.tscn" id="6_8nive"]
 [ext_resource type="PackedScene" uid="uid://bm4o0xwai1isc" path="res://Scenes/Enemies/turret_enemy.tscn" id="7_8nive"]
 [ext_resource type="PackedScene" uid="uid://bwmfdn52i4svu" path="res://Scenes/Enemies/basic_enemy.tscn" id="8_bsdwa"]
 [ext_resource type="Script" uid="uid://bar0lugkv75a3" path="res://Scripts/camera_2d.gd" id="9_32ybe"]
-[ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/level_exit.tscn" id="9_bsdwa"]
+[ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/Puzzle elemets/level_exit.tscn" id="9_bsdwa"]
 
 [sub_resource type="Gradient" id="Gradient_bsdwa"]
 interpolation_mode = 1

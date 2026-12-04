@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://cyvlhrir4dl7e"]
 
-[ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/ground.tscn" id="1_nfly3"]
-[ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/player.tscn" id="2_t8c31"]
-[ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/level_exit.tscn" id="3_nfly3"]
+[ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/Ground/ground.tscn" id="1_nfly3"]
+[ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/Player/player.tscn" id="2_t8c31"]
+[ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/Puzzle elemets/level_exit.tscn" id="3_nfly3"]
 
 [node name="Level3" type="Node2D" unique_id=950313308]
 

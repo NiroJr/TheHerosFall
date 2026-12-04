@@ -1,15 +1,15 @@
 [gd_scene format=4 uid="uid://ekb2e5kn0fi2"]
 
-[ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/ground.tscn" id="1_oylv5"]
-[ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/player.tscn" id="2_w2ac1"]
+[ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/Ground/ground.tscn" id="1_oylv5"]
+[ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/Player/player.tscn" id="2_w2ac1"]
 [ext_resource type="PackedScene" uid="uid://bm4o0xwai1isc" path="res://Scenes/Enemies/turret_enemy.tscn" id="4_1jlnc"]
 [ext_resource type="PackedScene" uid="uid://bwmfdn52i4svu" path="res://Scenes/Enemies/basic_enemy.tscn" id="4_ovj6s"]
-[ext_resource type="PackedScene" uid="uid://kjmcgldutaab" path="res://Scenes/enemy_wave.tscn" id="5_8qsmg"]
+[ext_resource type="PackedScene" uid="uid://kjmcgldutaab" path="res://Scenes/Enemies/enemy_wave.tscn" id="5_8qsmg"]
 [ext_resource type="PackedScene" uid="uid://bwju7bl5m8f58" path="res://Scenes/Enemies/mobile_turret.tscn" id="5_u40f0"]
 [ext_resource type="Script" uid="uid://bcv5607ntfvvh" path="res://Scripts/wave.gd" id="6_8qsmg"]
 [ext_resource type="PackedScene" uid="uid://dnneyajyj3b8v" path="res://Scenes/Puzzle elemets/wires.tscn" id="7_pnnky"]
 [ext_resource type="PackedScene" uid="uid://1py8rk2mba1u" path="res://Scenes/Puzzle elemets/h_door.tscn" id="8_blpqv"]
-[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/HUD.tscn" id="11_u40f0"]
+[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/Menus+HUD+meters/HUD.tscn" id="11_u40f0"]
 
 [sub_resource type="Resource" id="Resource_hqjws"]
 script = ExtResource("6_8qsmg")

@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://bumn2fgq40q03"]
 
-[ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/ground.tscn" id="1_xcivo"]
-[ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/player.tscn" id="2_epnhy"]
-[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/HUD.tscn" id="3_672wp"]
+[ext_resource type="PackedScene" uid="uid://couagsdjv4j23" path="res://Scenes/Ground/ground.tscn" id="1_xcivo"]
+[ext_resource type="PackedScene" uid="uid://ixg8ghykh70r" path="res://Scenes/Player/player.tscn" id="2_epnhy"]
+[ext_resource type="PackedScene" uid="uid://bn7tvlpbjrfoq" path="res://Scenes/Menus+HUD+meters/HUD.tscn" id="3_672wp"]
 [ext_resource type="PackedScene" uid="uid://dqp6hhsrl2vc0" path="res://Scenes/Puzzle elemets/switch.tscn" id="4_13r2m"]
 [ext_resource type="PackedScene" uid="uid://dnneyajyj3b8v" path="res://Scenes/Puzzle elemets/wires.tscn" id="5_0gej5"]
 [ext_resource type="PackedScene" uid="uid://c66xs6ovif7j1" path="res://Scenes/Puzzle elemets/laser_bridge.tscn" id="6_g3caq"]
 [ext_resource type="PackedScene" uid="uid://1py8rk2mba1u" path="res://Scenes/Puzzle elemets/h_door.tscn" id="7_13r2m"]
 [ext_resource type="PackedScene" uid="uid://bm4o0xwai1isc" path="res://Scenes/Enemies/turret_enemy.tscn" id="8_0gej5"]
-[ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/level_exit.tscn" id="9_g3caq"]
+[ext_resource type="PackedScene" uid="uid://dtfojwdh213s3" path="res://Scenes/Puzzle elemets/level_exit.tscn" id="9_g3caq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g3caq"]
 font_size = 6
