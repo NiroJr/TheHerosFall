@@ -105,7 +105,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_it0lf"]
-size = Vector2(54, 4)
+size = Vector2(64, 4)
 
 [node name="h_door" type="CharacterBody2D" unique_id=2050610732]
 collision_layer = 3

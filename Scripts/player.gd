@@ -20,9 +20,13 @@ var direction = Vector2.ZERO
 var combo_step := 0;
 var is_swinging := false;
 var buffered_swing := false;
+var buffered_dir := Vector2.ZERO
+
 var hitStopSlash = 0.075
 var hitStopCrossSlash = 0.15
+
 var is_dashing := false;
+var islungingAttack := false
 var can_dash = true;
 var is_parrying := false
 var swing_anim := false
@@ -195,12 +199,17 @@ func _physics_process(_delta: float) -> void:
 		move_with_elevation(_delta)
 		return
 	direction = Vector2.ZERO
+	#normal movement
 	if(!is_swinging):
 		direction = Input.get_vector("Left","Right","Up","Down")
 		if(direction != Vector2.ZERO):
 			var dir_angle = snappedf(direction.angle(), slice)
 			direction = Vector2.from_angle(dir_angle)
-	
+	# Remembers direction during swing for buffered attack
+	if is_swinging:
+		var swing_input := Input.get_vector("Left", "Right", "Up", "Down")
+		if swing_input != Vector2.ZERO:
+			buffered_dir = Vector2.from_angle(snappedf(swing_input.angle(), slice))
 	if Input.is_action_just_pressed("Dash") && (!is_swinging):
 		if(!is_dashing && can_dash):
 			_dash(dashDistance, dashTime);
@@ -233,7 +242,8 @@ func _physics_process(_delta: float) -> void:
 		$PlayerSprite.play(Animations[sprite_index+8])
 		$PlayerSprite.frame = 0;
 	
-	skip_floor_check = is_dashing
+	#only goes off edges for manual dashes, not lunges during attacks
+	skip_floor_check = is_dashing and not islungingAttack
 	move_with_elevation(_delta)
 	
 	if crosshair.using_controller:
@@ -344,6 +354,7 @@ func sword_swing() -> void:
 	if(is_dashing):
 		return
 	is_swinging = true
+	buffered_dir = Vector2.ZERO
 	while true:
 		buffered_swing = false
 		$Combo.stop()
@@ -400,8 +411,10 @@ func sword_swing() -> void:
 		while(anim.frame < 3):
 			await anim.frame_changed
 		if(use_combo1):
+			islungingAttack = true
 			_dash(16, 0.12)
 		else:
+			islungingAttack = true
 			_dash(25, 0.12)
 		can_dash = true
 		velocity = Vector2.ZERO;
@@ -416,7 +429,14 @@ func sword_swing() -> void:
 		combo_step = (combo_step + 1) % 3
 		$SwordSwing.visible = false
 		enemies_hit.clear()
+		islungingAttack = false
 		if buffered_swing:
+			#changes buffer so the direction changes based on input
+			if buffered_dir != Vector2.ZERO:
+				facing_angle = buffered_dir.angle()
+				sprite_dir = fposmod(facing_angle, TAU)
+				sprite_index = roundi(sprite_dir / slice) % 8
+				buffered_dir = Vector2.ZERO
 			continue
 		else:
 			break
@@ -503,6 +523,9 @@ func _update_sort() -> void:
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if(area.is_in_group("Enemy")):
 		if(iframes > 0.0):
+			return
+		#ignores knockback for turrets
+		if area.get_parent().is_in_group("stationary"):
 			return
 		var hit_dir := ((global_position - area.global_position)+Vector2(1,1)).normalized()
 		#knockback

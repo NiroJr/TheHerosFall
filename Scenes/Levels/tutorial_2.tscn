@@ -127,4 +127,5 @@ scale = Vector2(1.28, 1.28)
 next_level = "uid://bumn2fgq40q03"
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=814188160]
+visible = false
 color = Color(0, 0, 0, 1)

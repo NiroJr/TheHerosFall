@@ -65,9 +65,10 @@ func _physics_process(delta):
 func take_damage(amount: int):
 	health = clampi(health - amount, 0, MAX_HEALTH)
 	health_bar.value = health
-	if(health <= 0):
-		queue_free()
+	if health <= 0:
 		died.emit()
+		queue_free()
+		return
 	#knockback on attacks
 	if(player.combo_step == 2):
 		knockback = -direction*player.crossSlashKnockback

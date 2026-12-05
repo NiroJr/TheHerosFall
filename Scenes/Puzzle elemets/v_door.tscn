@@ -81,7 +81,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrik0"]
-size = Vector2(9.5, 41.5)
+size = Vector2(8.875, 40.875)
 
 [node name="v_door" type="CharacterBody2D" unique_id=243025496]
 collision_layer = 2
@@ -93,5 +93,5 @@ sprite_frames = SubResource("SpriteFrames_it0lf")
 animation = &"purple"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=792982147]
-position = Vector2(0, 12)
+position = Vector2(-0.5, 11.5625)
 shape = SubResource("RectangleShape2D_xrik0")

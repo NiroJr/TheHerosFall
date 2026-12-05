@@ -1,5 +1,5 @@
 extends TileMapLayer
-@export_range(0.0,1.0) var fade_alpha := 0.3
+@export_range(0.0,1.0) var fade_alpha := 0.6
 @export var sprite_rect := Rect2(-16, 16, 32, 0)
 var player: Node2D
 var level := 0
@@ -8,6 +8,7 @@ var faded_groups: Dictionary = {}
 var refresh_groups: Dictionary = {}
 var face_offsets: Dictionary = {}
 
+var distanceEnemyFade = 250
 
 func _ready() -> void:
 	var parent := get_parent()
@@ -56,23 +57,49 @@ func _process(_delta: float) -> void:
 	if player == null:
 		player = get_tree().get_first_node_in_group("player")
 		return
+
+	var tracked: Array[Node2D] = [player]
+	for e in get_tree().get_nodes_in_group("Enemy"):
+		if not is_instance_valid(e) or e.is_queued_for_deletion():
+			continue
+		if not ("elevation" in e and "feet" in e):
+			continue
+		if e.global_position.distance_to(player.global_position) > 250:
+			continue
+		tracked.append(e)
+
 	var new_faded: Dictionary = {}
-	if level > player.get("elevation"):
-		var top := sprite_rect.position.y
-		var area := Rect2(player.global_position + Vector2(sprite_rect.position.x, top),
-				Vector2(sprite_rect.size.x, player.feet.y - top))
-		var c0 := local_to_map(to_local(area.position))
-		var c1 := local_to_map(to_local(area.end))
-		for y in range(c0.y, c1.y + 1):
-			for x in range(c0.x, c1.x + 1):
-				var cell := Vector2i(x, y)
-				if cell_groups.has(cell) and _drawn_over_player(cell):
-					new_faded[cell_groups[cell]] = true
+	for t in tracked:
+		_collect_faded(t, new_faded)
+
 	if new_faded != faded_groups:
 		refresh_groups = faded_groups.duplicate()
 		refresh_groups.merge(new_faded)
 		faded_groups = new_faded
 		notify_runtime_tile_data_update()
+
+
+func _collect_faded(target: Node2D, out: Dictionary) -> void:
+	if level <= target.elevation:
+		return
+	var top := sprite_rect.position.y
+	var area := Rect2(target.global_position + Vector2(sprite_rect.position.x, top),
+			Vector2(sprite_rect.size.x, target.feet.y - top))
+	var c0 := local_to_map(to_local(area.position))
+	var c1 := local_to_map(to_local(area.end))
+	for y in range(c0.y, c1.y + 1):
+		for x in range(c0.x, c1.x + 1):
+			var cell := Vector2i(x, y)
+			if cell_groups.has(cell) and _drawn_over(cell, target):
+				out[cell_groups[cell]] = true
+
+
+func _drawn_over(cell: Vector2i, target: Node2D) -> bool:
+	var data := get_cell_tile_data(cell)
+	if data == null:
+		return false
+	var sort_y: float = to_global(map_to_local(cell)).y + y_sort_origin + face_offsets.get(cell, data.y_sort_origin)
+	return sort_y > target.global_position.y
 
 func _drawn_over_player(cell: Vector2i) -> bool:
 	var data := get_cell_tile_data(cell)

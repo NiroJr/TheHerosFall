@@ -32,6 +32,7 @@ const Animations := [
 
 func _ready() -> void:
 	playerItself = get_tree().get_first_node_in_group("player")
+	add_to_group("stationary")
 	$PlayerDetection.area_entered.connect(detected)
 	$PlayerDetection.area_exited.connect(_outOfRange)
 	$PlayerDetection/RayCast2D.add_exception(self)
@@ -137,8 +138,10 @@ func take_damage(amount: int):
 	health = clampi(health - amount, 0, MAX_HEALTH)
 	health_bar.value = health
 	if(health <= 0):
-		queue_free()
-		died.emit()
+		if health <= 0:
+			died.emit()
+			queue_free()
+			return
 	$Alert.visible = true
 	$Alert.play("stun")
 	stunned = true

@@ -2,7 +2,10 @@ class_name AimCursor
 extends Sprite2D
 
 @export var min_fraction := 0.25
-@export var edge_margin := 8.0     
+@export var edge_margin := 8.0    
+@export_range(0.1, 1.0) var maxReachScale := 0.6
+@export var stickCurve := 2.0
+@export var followSpeed := 16.5
 
 var using_controller := false
 var last_stick_dir := Vector2.RIGHT
@@ -29,7 +32,7 @@ func _process(delta: float) -> void:
 	if stick.length() > 0.0:
 		using_controller = true
 		last_stick_dir = stick.normalized()
-		last_stick_strength = minf(stick.length(), 1.0)
+		last_stick_strength = pow(minf(stick.length(), 1.0), stickCurve)
 		visible = true
 	elif mouse_moving or mouse_clicked:
 		using_controller = false
@@ -43,7 +46,7 @@ func _process(delta: float) -> void:
 			return
 		var view_size := get_viewport().get_visible_rect().size
 		var margin := Vector2(edge_margin, edge_margin)
-		var reach := (view_size * 0.5 - margin) * lerpf(min_fraction, 1.0, last_stick_strength)
+		var reach := (view_size * 0.5 - margin) * maxReachScale * lerpf(min_fraction, 1.0, last_stick_strength)
 		var origin := player.get_global_transform_with_canvas().origin
 		target = origin + last_stick_dir * reach  
 		target = target.clamp(margin, view_size - margin)
@@ -54,7 +57,7 @@ func _process(delta: float) -> void:
 		if idle_time >= idle_threshold:
 			visible = false
 
-	global_position = lerp(global_position, target, 16.5 * delta)
+	global_position = lerp(global_position, target, followSpeed * delta)
 	
 func get_aim_dir(player: Node2D) -> Vector2:
 	var offset := global_position - player.get_global_transform_with_canvas().origin
