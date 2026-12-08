@@ -269,8 +269,8 @@ texture = ExtResource("2_yqcox")
 6:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_kjpe2"]
-physics_layer_0/collision_layer = 3
-physics_layer_0/collision_mask = 2
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 13
 sources/0 = SubResource("TileSetAtlasSource_161hv")
 sources/5 = SubResource("TileSetAtlasSource_yqcox")
 sources/6 = SubResource("TileSetAtlasSource_1t3wb")

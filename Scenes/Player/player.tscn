@@ -1460,7 +1460,6 @@ wait_time = 0.5
 ignore_time_scale = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=931367381]
-enabled = false
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=818818796]
 

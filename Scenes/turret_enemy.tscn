@@ -124,10 +124,10 @@ scale = Vector2(6, 6)
 shape = SubResource("CircleShape2D_vikc2")
 
 [node name="RayCast2D" type="RayCast2D" parent="PlayerDetection" unique_id=1269816521 groups=["Enemy"]]
+z_index = -1
 target_position = Vector2(78, 0)
-collision_mask = 7
+collision_mask = 5
 collide_with_areas = true
-collide_with_bodies = false
 
 [node name="Fire" type="Timer" parent="." unique_id=2014376432]
 

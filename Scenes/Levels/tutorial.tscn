@@ -60,6 +60,7 @@ position = Vector2(11, -353)
 
 [node name="Player" parent="." unique_id=481447577 instance=ExtResource("5_tospq")]
 position = Vector2(-201, 23)
+collision_mask = 66
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player" unique_id=505177487]
 remote_path = NodePath("../../Cameras/Camera2DLeft")
@@ -132,6 +133,7 @@ editor_draw_limits = true
 
 [node name="RightTrigger" type="Area2D" parent="Cameras" unique_id=1232769282]
 position = Vector2(198, -338)
+collision_layer = 64
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cameras/RightTrigger" unique_id=1939947788]
 position = Vector2(-325.875, 15.25)
@@ -139,6 +141,7 @@ shape = SubResource("RectangleShape2D_m7t8w")
 
 [node name="LeftTrigger" type="Area2D" parent="Cameras" unique_id=944695487]
 position = Vector2(105, -345)
+collision_layer = 64
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cameras/LeftTrigger" unique_id=1564091622]
 position = Vector2(-84, 168.75)
