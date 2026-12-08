@@ -25,7 +25,8 @@ var knockback := Vector2.ZERO
 var health := MAX_HEALTH
 
 var is_stunned := false
-var alerted := false
+var _alerted := false
+var alerted_ := false
 var player_box: Area2D = null
 var turret_sprite_index := 0
 var line_of_sight := false
@@ -54,7 +55,7 @@ func _physics_process(delta):
 	var distance = to_player.length()
 	var reachable: bool = player.elevation - elevation <= 1
 
-	if(alerted):
+	if(_alerted || alerted_):
 		velocity = Vector2.ZERO
 	elif distance < 200 and reachable:
 		velocity = direction * speed
@@ -83,7 +84,7 @@ func _physics_process(delta):
 
 func update_turret() -> void:
 	if player_box:
-		if(!alerted):
+		if(!(alerted_ || _alerted)):
 			check_sight_line()
 		$TurretSprite.flip_h = turret_sprite_index in [3, 4, 5]
 		$TurretSprite.play(TURRET_ANIMATIONS[turret_sprite_index])
@@ -98,10 +99,10 @@ func detected(body: Area2D) -> void:
 		$Alert.visible = true
 		health_bar.texture_progress = preload("res://Assets/Menus+UI/healthBar7.png")
 		$Alert.play("alert")
-		alerted = true
+		alerted_ = true
 		await $Alert.animation_finished
 		await get_tree().create_timer(1.0).timeout
-		alerted = false
+		alerted_ = false
 		$Alert.visible = false
 
 
@@ -166,10 +167,14 @@ func take_damage(amount: int):
 
 func hit_flash(duration: float) ->void:
 	var mat := $Sprite2D.material as ShaderMaterial
-	if mat:
+	var mat2 := $TurretSprite.material as ShaderMaterial
+	if mat && mat2:
 		mat.set_shader_parameter("flash", 1.0)
+		mat2.set_shader_parameter("flash", 1.0)
 		var tween := create_tween()
+		var tween2 := create_tween()
 		tween.tween_property(mat, "shader_parameter/flash", 0.0, duration)
+		tween2.tween_property(mat2, "shader_parameter/flash", 0.0, duration)
 		await tween.finished
 
 func _on_hit_box_area_entered(area: Area2D) -> void:

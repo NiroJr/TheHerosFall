@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ixg8ghykh70r"]
 
-[ext_resource type="Shader" uid="uid://by4sak0va4jri" path="res://Scripts/hit_flash.gdshader" id="1_151ft"]
+[ext_resource type="Shader" uid="uid://by4sak0va4jri" path="res://Scripts/effects.gdshader" id="1_151ft"]
 [ext_resource type="Script" uid="uid://cb1dss3l8ws0u" path="res://Scripts/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://bx8ixurtkk4nc" path="res://Assets/MCSprites/characterSprites/IdleSprites/MainChar1.png" id="2_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://c0rpfaxkn81ww" path="res://Assets/MCSprites/characterSprites/firstAttackSprites/down/firstAttackSprites1.png" id="3_76dak"]
@@ -234,6 +234,10 @@ resource_local_to_scene = true
 shader = ExtResource("1_151ft")
 shader_parameter/flash = 0.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/spawn_progress = 1.0
+shader_parameter/line_count = 24.0
+shader_parameter/edge_color = Color(0.4, 0.9, 1, 1)
+shader_parameter/edge_width = 0.03
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrrqc"]
 animations = [{
@@ -1401,7 +1405,6 @@ z_index = 10
 z_as_relative = false
 
 [node name="Combo1" type="Area2D" parent="SwordSwing" unique_id=1024733563 groups=["Combo1"]]
-visible = false
 collision_layer = 8
 collision_mask = 4
 
@@ -1412,7 +1415,8 @@ shape = SubResource("CircleShape2D_fhkba")
 
 [node name="SwordAnimation" type="AnimatedSprite2D" parent="SwordSwing/Combo1" unique_id=1568799830]
 sprite_frames = SubResource("SpriteFrames_i5tie")
-animation = &"parry"
+animation = &"Combo1"
+frame = 2
 
 [node name="Combo2" type="Area2D" parent="SwordSwing" unique_id=162041491 groups=["Combo2"]]
 visible = false
@@ -1430,6 +1434,7 @@ animation = &"parry"
 flip_v = true
 
 [node name="Combo3" type="Area2D" parent="SwordSwing" unique_id=44817697 groups=["Combo3"]]
+visible = false
 collision_layer = 8
 collision_mask = 4
 
@@ -1460,6 +1465,7 @@ wait_time = 0.5
 ignore_time_scale = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=931367381]
+enabled = false
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=818818796]
 

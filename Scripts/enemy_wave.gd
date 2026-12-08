@@ -15,6 +15,8 @@ signal power_changed
 
 var current_wave: int = 0
 var enemies_defeated: int = 0
+var spawn_duration := 3.0
+
 
 var triggered := false 
 var fight_active := false
@@ -70,7 +72,46 @@ func start_wave():
 		enemy.show()
 		enemy.process_mode = Node.PROCESS_MODE_INHERIT
 		enemy.died.connect(_refresh, CONNECT_ONE_SHOT)
-		
+		_play_line_spawn(enemy, spawn_duration)
+
+
+func _play_line_spawn(enemy: Node, duration: float = 0.35) -> void:
+	var anim_sprite := enemy.get_node_or_null("Sprite2D") as CanvasItem
+	var secondary_anim = null
+	if(enemy.has_node("TurretSprite")):
+		secondary_anim = enemy.get_node_or_null("TurretSprite")
+	if anim_sprite == null:
+		return
+	var hitbox := enemy.get_node_or_null("HitBox")
+	hitbox.process_mode = PROCESS_MODE_DISABLED
+	var mat := anim_sprite.material as ShaderMaterial
+	var mat2 := secondary_anim.material as ShaderMaterial if (!(secondary_anim == null)) else null
+	if mat == null:
+		return
+	
+	if(mat2 != null):
+		mat2 = mat2.duplicate() as ShaderMaterial
+		secondary_anim.material = mat2
+		mat2.set_shader_parameter("flash", 0.0)
+		mat2.set_shader_parameter("spawn_progress", 0.0)
+		enemy._alerted = true
+		var tween2 := enemy.create_tween()
+		tween2.tween_property(mat2, "shader_parameter/spawn_progress", 1.0, duration)
+		tween2.finished.connect(func() -> void:
+			enemy._alerted = false
+			hitbox.process_mode = Node.PROCESS_MODE_INHERIT)
+	
+	mat = mat.duplicate() as ShaderMaterial
+	anim_sprite.material = mat
+	mat.set_shader_parameter("flash", 0.0)
+	mat.set_shader_parameter("spawn_progress", 0.0)
+	enemy._alerted = true
+	var tween := enemy.create_tween()
+	tween.tween_property(mat, "shader_parameter/spawn_progress", 1.0, duration)
+	tween.finished.connect(func() -> void:
+		enemy._alerted = false
+		hitbox.process_mode = Node.PROCESS_MODE_INHERIT)
+	
 func _refresh():
 	enemies_defeated += 1
 	

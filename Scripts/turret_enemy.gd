@@ -11,7 +11,7 @@ var slice = TAU/8
 var alerted := false
 var line_of_sight := false
 var can_shoot := true
-var stunned := false
+var _alerted := false #stunned
 const MAX_HEALTH := 60
 var health := MAX_HEALTH
 var MAX_RANGE := 6 * 13.04
@@ -43,21 +43,21 @@ func _ready() -> void:
 	setup_elevation()
 
 func _physics_process(_delta: float) -> void:
-	if stunned:
+	if _alerted:
 		return
 	if player:
 		if not alerted:
 			check_sight_line()
 		if sprite_index == 3 or sprite_index == 4 or sprite_index == 5:
-			$AnimatedSprite2D.flip_h = true
+			$Sprite2D.flip_h = true
 		else:
-			$AnimatedSprite2D.flip_h = false
+			$Sprite2D.flip_h = false
 
-		$AnimatedSprite2D.play(Animations[sprite_index])
+		$Sprite2D.play(Animations[sprite_index])
 	else:
 		line_of_sight = false
-		$AnimatedSprite2D.stop()
-		$AnimatedSprite2D.frame = 0
+		$Sprite2D.stop()
+		$Sprite2D.frame = 0
 
 func detected(body: Area2D) -> void:
 	if body.is_in_group("PlayerHitBox"):
@@ -210,14 +210,14 @@ func take_damage(amount: int):
 		return
 	$Alert.visible = true
 	$Alert.play("stun")
-	stunned = true
+	_alerted = true
 	hit_flash(0.2)
 	await get_tree().create_timer(0.8).timeout
-	stunned = false
+	_alerted = false
 	$Alert.visible = false
 
 func hit_flash(duration: float) -> void:
-	var mat := $AnimatedSprite2D.material as ShaderMaterial
+	var mat := $Sprite2D.material as ShaderMaterial
 	if mat:
 		mat.set_shader_parameter("flash", 1.0)
 		var tween := create_tween()
