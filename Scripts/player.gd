@@ -53,8 +53,10 @@ var knockback := Vector2.ZERO
 var knocked := false
 var camera_shake := 0.0
 var iframes := 0.0
+
 var spawn_dur := 2.0
 var is_spawning := false
+
 var pause_block_timer := 0.0
 var was_paused := false
 

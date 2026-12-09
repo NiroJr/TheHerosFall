@@ -15,7 +15,7 @@ signal power_changed
 
 var current_wave: int = 0
 var enemies_defeated: int = 0
-var spawn_duration := 3.0
+var spawn_duration := 1.0
 
 
 var triggered := false 
