@@ -5,6 +5,7 @@ uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 
 uniform float spawn_progress : hint_range(0.0, 1.0) = 1.0;
 uniform float line_count : hint_range(4.0, 128.0) = 24.0;
+//The line that spawns from the botoom to top
 uniform vec4 edge_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform float edge_width : hint_range(0.0, 0.15) = 0.03;
 

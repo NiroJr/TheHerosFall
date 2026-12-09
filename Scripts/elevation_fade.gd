@@ -64,7 +64,7 @@ func _process(_delta: float) -> void:
 			continue
 		if not ("elevation" in e and "feet" in e):
 			continue
-		if e.global_position.distance_to(player.global_position) > 250:
+		if e.global_position.distance_to(player.global_position) > distanceEnemyFade:
 			continue
 		tracked.append(e)
 
