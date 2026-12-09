@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://baql77nsqgh5f" path="res://Scripts/basic_enemy.gd" id="1_fecjr"]
 [ext_resource type="Texture2D" uid="uid://d4fe7ijm2twut" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy1.png" id="2_6kac6"]
-[ext_resource type="Shader" uid="uid://by4sak0va4jri" path="res://Scripts/effects.gdshader" id="2_dhrsy"]
+[ext_resource type="Material" uid="uid://o6rrsf5vo5sq" path="res://Scenes/effects_shader.tres" id="2_h7iov"]
 [ext_resource type="Texture2D" uid="uid://cowf82id2ec13" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy2.png" id="3_6cefa"]
 [ext_resource type="Texture2D" uid="uid://darg7jr8cw41y" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy3.png" id="4_6pvwk"]
 [ext_resource type="Texture2D" uid="uid://poyuwxiwy0re" path="res://Assets/EnemySprites/MovingEnemy/SpinningSawEnemy4.png" id="5_dhrsy"]
@@ -10,16 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://dsuhxha8434r6" path="res://Assets/EnemySprites/EnemyAlert/alert2.png" id="8_h7iov"]
 [ext_resource type="Texture2D" uid="uid://sy1mcoa4icfr" path="res://Assets/EnemySprites/EnemyAlert/alert3.png" id="9_n7d1f"]
 [ext_resource type="Texture2D" uid="uid://cpxo8siycg6vl" path="res://Assets/EnemySprites/EnemyAlert/alert4.png" id="10_62ls6"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1krrf"]
-resource_local_to_scene = true
-shader = ExtResource("2_dhrsy")
-shader_parameter/flash = 0.0
-shader_parameter/flash_color = Color(1, 1, 1, 1)
-shader_parameter/spawn_progress = 1.0
-shader_parameter/line_count = 24.0
-shader_parameter/edge_color = Color(0.4, 0.9, 1, 1)
-shader_parameter/edge_width = 0.03
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_68yga"]
 animations = [{
@@ -86,12 +76,13 @@ motion_mode = 1
 script = ExtResource("1_fecjr")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=417532793]
-material = SubResource("ShaderMaterial_1krrf")
+material = ExtResource("2_h7iov")
 position = Vector2(-1.4305115e-06, -1.4305115e-06)
 sprite_frames = SubResource("SpriteFrames_68yga")
 animation = &"moving"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=399873067]
+visible = false
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_xrik0")
 
@@ -104,6 +95,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_fecjr")
 show_percentage = false
 
 [node name="HitBox" type="Area2D" parent="." unique_id=131301359 groups=["Enemy"]]
+visible = false
 collision_layer = 4
 collision_mask = 45
 

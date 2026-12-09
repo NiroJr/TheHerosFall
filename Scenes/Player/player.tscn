@@ -230,13 +230,12 @@ size = Vector2(28, 54)
 size = Vector2(32, 17)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_151ft"]
-resource_local_to_scene = true
 shader = ExtResource("1_151ft")
 shader_parameter/flash = 0.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/spawn_progress = 1.0
 shader_parameter/line_count = 24.0
-shader_parameter/edge_color = Color(0.4, 0.9, 1, 1)
+shader_parameter/edge_color = Color(1, 1, 1, 1)
 shader_parameter/edge_width = 0.03
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrrqc"]

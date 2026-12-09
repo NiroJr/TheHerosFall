@@ -5,7 +5,7 @@ uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 
 uniform float spawn_progress : hint_range(0.0, 1.0) = 1.0;
 uniform float line_count : hint_range(4.0, 128.0) = 24.0;
-uniform vec4 edge_color : source_color = vec4(0.4, 0.9, 1.0, 1.0);
+uniform vec4 edge_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform float edge_width : hint_range(0.0, 0.15) = 0.03;
 
 bool should_discard_line_spawn(vec2 uv, float progress, float lines) {
@@ -45,7 +45,7 @@ void fragment() {
 		float y = 1.0 - UV.y;
 		float line_y = floor(y * line_count) / line_count;
 
-		rgb = apply_line_spawn_edge(rgb, UV, spawn_progress, line_count, 0.75, edge_color);
+		rgb = apply_line_spawn_edge(rgb, UV, spawn_progress, line_count, 1.0, edge_color);
 
 		if (line_y > spawn_progress + line_step) {
 			discard;

@@ -53,8 +53,8 @@ var knockback := Vector2.ZERO
 var knocked := false
 var camera_shake := 0.0
 var iframes := 0.0
-var spawn_dur := 2.0
-var is_spawning := false
+#var spawn_dur := 2.0
+#var is_spawning := false
 var pause_block_timer := 0.0
 var was_paused := false
 
@@ -94,17 +94,18 @@ func _ready() -> void:
 	timer.timeout.connect(_on_charge_timeout)
 	$PlayerSprite.process_mode = Node.PROCESS_MODE_ALWAYS
 	crosshair.texture = charge_frames[0]
-	_spawn()
+	#_spawn()
 
-func _spawn()->void:
-	var mat := $PlayerSprite.material as ShaderMaterial
-	mat.set_shader_parameter("flash", 0.0)
-	mat.set_shader_parameter("spawn_progress", 0.0)
-	is_spawning = true
-	var tween := create_tween()
-	tween.tween_property(mat, "shader_parameter/spawn_progress", 1.0, spawn_dur)
-	tween.finished.connect(func() -> void:
-		is_spawning = false)
+#func _spawn()->void:
+#	var mat := $PlayerSprite.material as ShaderMaterial
+#	mat.set_shader_parameter("flash", 0.0)
+#	mat.set_shader_parameter("spawn_progress", 0.0)
+#	is_spawning = true
+#	var tween := create_tween()
+#	tween.tween_property(mat, "shader_parameter/spawn_progress", 1.0, spawn_dur)
+#	tween.finished.connect(func() -> void:
+#		is_spawning = false
+#		mat.set_shader_parameter("flash", 0.0))
 
 func _on_charge_timeout() -> void:
 	is_fully_charged = true
@@ -232,7 +233,7 @@ func _physics_process(_delta: float) -> void:
 		velocity = dash_dir.normalized()*(attack_dash_dist/attack_dash_dur)
 	elif(holding):
 		velocity = direction*(SPEED*0.33)
-	elif(is_parrying || is_spawning):
+	elif(is_parrying):# || is_spawning):
 		velocity = Vector2.ZERO
 	else:
 		velocity = direction*SPEED

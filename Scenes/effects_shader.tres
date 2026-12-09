@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://o6rrsf5vo5sq"]
+
+[ext_resource type="Shader" uid="uid://by4sak0va4jri" path="res://Scripts/effects.gdshader" id="1_07uha"]
+
+[resource]
+shader = ExtResource("1_07uha")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/spawn_progress = 1.0
+shader_parameter/line_count = 24.0
+shader_parameter/edge_color = Color(1, 1, 1, 1)
+shader_parameter/edge_width = 0.03

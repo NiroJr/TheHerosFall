@@ -13,13 +13,12 @@
 [ext_resource type="Texture2D" uid="uid://cpxo8siycg6vl" path="res://Assets/EnemySprites/EnemyAlert/alert4.png" id="11_s4m2w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qoqqw"]
-resource_local_to_scene = true
 shader = ExtResource("2_ppywy")
 shader_parameter/flash = 0.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/spawn_progress = 1.0
 shader_parameter/line_count = 24.0
-shader_parameter/edge_color = Color(0.4, 0.9, 1, 1)
+shader_parameter/edge_color = Color(1, 1, 1, 1)
 shader_parameter/edge_width = 0.03
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i5tie"]
